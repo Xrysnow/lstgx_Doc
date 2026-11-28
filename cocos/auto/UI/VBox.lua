@@ -12,11 +12,9 @@ end
 
 ---
 --- Create a VBox with a certain size.
---- *@param size The content size of the layout.
---- *@return A VBox instance pointer.
 --- (static)
----@param size vec2_table @(cc::Vec2)
----@return ccui.VBox @(cc::IntrusivePtr<cc::ui::VBox>)
+---@param size vec2_table @(cc::Vec2) The content size of the layout.
+---@return ccui.VBox @(cc::IntrusivePtr<cc::ui::VBox>) A VBox instance pointer.
 function VBox:create(size)
 end
 

@@ -8,14 +8,11 @@ cc.ParticleEmissionMaskCache = ParticleEmissionMaskCache
 --- Bakes a particle emission mask from texture data on cpu and stores it in memory by it's name.
 --- If the mask already exists then it will be overwritten.
 ---
---- alphaThreshold then it will be picked.
---- it will be picked.
---- you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@param maskId string @(std::string_view) The id of the mask, FOURCC starts with '#', such as "#abcd"
 ---@param imageTexture cc.Image @(cc::Image*) Image object containing texture data with alpha channel.
----@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than
----@param inverted boolean @(bool) Inverts the pick condition so that If a pixel's alpha channel is lower than alphaThreshold then
----@param inbetweenSamples number @(int) How many times should pixels be filled inbetween, this value should be increased If
+---@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than alphaThreshold then it will be picked.
+---@param inverted boolean @(bool) Inverts the pick condition so that If a pixel's alpha channel is lower than alphaThreshold then it will be picked.
+---@param inbetweenSamples number @(int) How many times should pixels be filled inbetween, this value should be increased If you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@return self @(void)
 function ParticleEmissionMaskCache:bakeEmissionMask(maskId, imageTexture, alphaThreshold, inverted, inbetweenSamples)
 end
@@ -23,14 +20,11 @@ end
 --- Bakes a particle emission mask from texture data on cpu and stores it in memory by it's name.
 --- If the mask already exists then it will be overwritten.
 ---
---- alphaThreshold then it will be picked.
---- it will be picked.
---- you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@param maskId string @(std::string_view) The id of the mask, FOURCC starts with '#', such as "#abcd"
 ---@param texturePath string @(std::string_view) Path of the texture that holds alpha data.
----@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than
----@param inverted boolean @(bool) Inverts the pick condition so that If a pixel's alpha channel is lower than alphaThreshold then
----@param inbetweenSamples number @(int) How many times should pixels be filled inbetween, this value should be increased If
+---@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than alphaThreshold then it will be picked.
+---@param inverted boolean @(bool) Inverts the pick condition so that If a pixel's alpha channel is lower than alphaThreshold then it will be picked.
+---@param inbetweenSamples number @(int) How many times should pixels be filled inbetween, this value should be increased If you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@return self @(void)
 function ParticleEmissionMaskCache:bakeEmissionMask(maskId, texturePath, alphaThreshold, inverted, inbetweenSamples)
 end
@@ -38,13 +32,10 @@ end
 --- Bakes a particle emission mask from texture data on cpu and stores it in memory by it's name.
 --- If the mask already exists then it will be overwritten.
 ---
---- alphaThreshold then it will be picked.
---- it will be picked.
---- you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@param maskId string @(std::string_view) The id of the mask, FOURCC starts with '#', such as "#abcd"
 ---@param imageTexture cc.Image @(cc::Image*) Image object containing texture data with alpha channel.
----@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than
----@param inverted boolean @(bool) Inverts the pick condition so that If a pixel's alpha channel is lower than alphaThreshold then
+---@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than alphaThreshold then it will be picked.
+---@param inverted boolean @(bool) Inverts the pick condition so that If a pixel's alpha channel is lower than alphaThreshold then it will be picked.
 ---@return self @(void)
 function ParticleEmissionMaskCache:bakeEmissionMask(maskId, imageTexture, alphaThreshold, inverted)
 end
@@ -52,13 +43,10 @@ end
 --- Bakes a particle emission mask from texture data on cpu and stores it in memory by it's name.
 --- If the mask already exists then it will be overwritten.
 ---
---- alphaThreshold then it will be picked.
---- it will be picked.
---- you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@param maskId string @(std::string_view) The id of the mask, FOURCC starts with '#', such as "#abcd"
 ---@param texturePath string @(std::string_view) Path of the texture that holds alpha data.
----@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than
----@param inverted boolean @(bool) Inverts the pick condition so that If a pixel's alpha channel is lower than alphaThreshold then
+---@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than alphaThreshold then it will be picked.
+---@param inverted boolean @(bool) Inverts the pick condition so that If a pixel's alpha channel is lower than alphaThreshold then it will be picked.
 ---@return self @(void)
 function ParticleEmissionMaskCache:bakeEmissionMask(maskId, texturePath, alphaThreshold, inverted)
 end
@@ -66,12 +54,9 @@ end
 --- Bakes a particle emission mask from texture data on cpu and stores it in memory by it's name.
 --- If the mask already exists then it will be overwritten.
 ---
---- alphaThreshold then it will be picked.
---- it will be picked.
---- you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@param maskId string @(std::string_view) The id of the mask, FOURCC starts with '#', such as "#abcd"
 ---@param imageTexture cc.Image @(cc::Image*) Image object containing texture data with alpha channel.
----@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than
+---@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than alphaThreshold then it will be picked.
 ---@return self @(void)
 function ParticleEmissionMaskCache:bakeEmissionMask(maskId, imageTexture, alphaThreshold)
 end
@@ -79,12 +64,9 @@ end
 --- Bakes a particle emission mask from texture data on cpu and stores it in memory by it's name.
 --- If the mask already exists then it will be overwritten.
 ---
---- alphaThreshold then it will be picked.
---- it will be picked.
---- you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@param maskId string @(std::string_view) The id of the mask, FOURCC starts with '#', such as "#abcd"
 ---@param texturePath string @(std::string_view) Path of the texture that holds alpha data.
----@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than
+---@param alphaThreshold number @(float) The threshold at which pixels are picked, If a pixel's alpha channel is greater than alphaThreshold then it will be picked.
 ---@return self @(void)
 function ParticleEmissionMaskCache:bakeEmissionMask(maskId, texturePath, alphaThreshold)
 end
@@ -92,9 +74,6 @@ end
 --- Bakes a particle emission mask from texture data on cpu and stores it in memory by it's name.
 --- If the mask already exists then it will be overwritten.
 ---
---- alphaThreshold then it will be picked.
---- it will be picked.
---- you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@param maskId string @(std::string_view) The id of the mask, FOURCC starts with '#', such as "#abcd"
 ---@param imageTexture cc.Image @(cc::Image*) Image object containing texture data with alpha channel.
 ---@return self @(void)
@@ -104,9 +83,6 @@ end
 --- Bakes a particle emission mask from texture data on cpu and stores it in memory by it's name.
 --- If the mask already exists then it will be overwritten.
 ---
---- alphaThreshold then it will be picked.
---- it will be picked.
---- you're planning to scale the emission shape up. WARNING: it will use more memory.
 ---@param maskId string @(std::string_view) The id of the mask, FOURCC starts with '#', such as "#abcd"
 ---@param texturePath string @(std::string_view) Path of the texture that holds alpha data.
 ---@return self @(void)

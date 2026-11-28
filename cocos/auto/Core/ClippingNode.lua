@@ -31,9 +31,7 @@ end
 --- then this method should return true every time you wish stencil to be visited.
 --- By default returns true if has any children attached.
 ---
---- then this method should return true every time you wish stencil to be visited.
---- By default returns true if has any children attached.
----@return boolean @(bool) If you have custom stencil-based node with stencil drawing mechanics other then children-based,
+---@return boolean @(bool) If you have custom stencil-based node with stencil drawing mechanics other then children-based, then this method should return true every time you wish stencil to be visited. By default returns true if has any children attached.
 function ClippingNode:hasContent()
 end
 

@@ -12,22 +12,19 @@ end
 
 ---
 --- get the TabHeader text color.
---- *@return Color4B of TabHeader text.
----@return color4b_table @(const cc::Color4B&)
+---@return color4b_table @(const cc::Color4B&) Color4B of TabHeader text.
 function TabHeader:getTitleColor()
 end
 
 ---
 --- get the font name of TabHeader text
---- *@return font name in std::string
----@return string @(std::string_view)
+---@return string @(std::string_view) font name in std::string
 function TabHeader:getTitleFontName()
 end
 
 ---
 --- get the font size of TabHeader text
---- *@return TabHeader text's font size in float.
----@return number @(float)
+---@return number @(float) TabHeader text's font size in float.
 function TabHeader:getTitleFontSize()
 end
 
@@ -39,39 +36,34 @@ end
 
 ---
 --- get the TabHeader text
---- *@return he TabHeader text
----@return string @(std::string_view)
+---@return string @(std::string_view) he TabHeader text
 function TabHeader:getTitleText()
 end
 
 ---
 --- Change the color of he TabHeader text
---- *@param color The he TabHeader text's color in Color4B.
----@param color color4b_table @(cc::Color4B)
+---@param color color4b_table @(cc::Color4B) The he TabHeader text's color in Color4B.
 ---@return self @(void)
 function TabHeader:setTitleColor(color)
 end
 
 ---
 --- Change the font name of TabHeader text
---- *@param fontName a font name string.
----@param fontName string @(std::string_view)
+---@param fontName string @(std::string_view) a font name string.
 ---@return self @(void)
 function TabHeader:setTitleFontName(fontName)
 end
 
 ---
 --- Change the font size of TabHeader text
---- *@param size TabHeader text's font size in float.
----@param size number @(float)
+---@param size number @(float) TabHeader text's font size in float.
 ---@return self @(void)
 function TabHeader:setTitleFontSize(size)
 end
 
 ---
 --- Change the content of Header's text.
---- *@param text The Header's text.
----@param text string @(std::string_view)
+---@param text string @(std::string_view) The Header's text.
 ---@return self @(void)
 function TabHeader:setTitleText(text)
 end

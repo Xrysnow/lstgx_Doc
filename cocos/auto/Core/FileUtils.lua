@@ -25,9 +25,8 @@ end
 ---
 --- Create a directory, async off the main cocos thread.
 ---
---- argument, true if the physical target is a directory, false otherwise (including emptyNUL input).
 ---@param dirPath string @(std::string_view) Native path; relative paths use the worker's process CWD when it executes.
----@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean
+---@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean argument, true if the physical target is a directory, false otherwise (including emptyNUL input).
 ---@return self @(void)
 function FileUtils:createDirectory(dirPath, callback)
 end
@@ -35,9 +34,8 @@ end
 ---
 --- Creates a physical directory and any missing parent directories without resource lookup.
 ---
---- Empty or NUL-containing paths, file occupants and creation failures return false.
 ---@param dirPath string @(std::string_view) Native path; relative paths use the process CWD when the operation executes.
----@return boolean @(bool) True if the target is a directory after the operation (including an existing one).
+---@return boolean @(bool) True if the target is a directory after the operation (including an existing one). Empty or NUL-containing paths, file occupants and creation failures return false.
 function FileUtils:createDirectory(dirPath)
 end
 
@@ -204,13 +202,10 @@ end
 
 ---
 --- Gets full path from a file name and the path of the relative file.
---- e.g. filename: hello.png, pszRelativeFile:Userpath1path2hello.plist
---- Return:Userpath1path2hello.pvr (If there a a key(hello.png)-value(hello.pvr) in FilenameLookup
---- dictionary. )
 ---
 ---@param filename string @(std::string_view) The file name.
 ---@param relativeFile string @(std::string_view) The path of the relative file.
----@return string @(std::string) The full path.
+---@return string @(std::string) The full path. e.g. filename: hello.png, pszRelativeFile:Userpath1path2hello.plist Return:Userpath1path2hello.pvr (If there a a key(hello.png)-value(hello.pvr) in FilenameLookup dictionary. )
 function FileUtils:fullPathFromRelativeFile(filename, relativeFile)
 end
 
@@ -232,9 +227,8 @@ end
 --- Retrieve the file size, async off the main cocos thread.
 ---
 --- @note If a relative path was passed in, it will be inserted a default root path at the beginning.
---- argument, the file size.
 ---@param filepath string @(std::string_view) The path of the file, it could be a relative or absolute path.
----@param callback function @(std::function<void(int64_t)>) The function that will be called when the operation is complete. Will have one long
+---@param callback function @(std::function<void(int64_t)>) The function that will be called when the operation is complete. Will have one long argument, the file size.
 ---@return self @(void)
 function FileUtils:getFileSize(filepath, callback)
 end
@@ -338,9 +332,8 @@ end
 ---
 --- Checks whether the absoulate path is a directory, async off of the main cocos thread.
 ---
---- Callback will happen on the main cocos thread.
 ---@param fullPath string @(std::string_view)
----@param callback function @(std::function<void(bool)>) that will accept a boolean, true if the file exists, false otherwise.
+---@param callback function @(std::function<void(bool)>) that will accept a boolean, true if the file exists, false otherwise. Callback will happen on the main cocos thread.
 ---@return self @(void)
 function FileUtils:isDirectoryExist(fullPath, callback)
 end
@@ -366,9 +359,8 @@ end
 --- Use this function if you need to check if a file exists while not blocking the main cocos thread.
 ---
 --- @note If a relative path was passed in, it will be inserted a default root path at the beginning.
---- argument, true if the file exists, false otherwise.
 ---@param filename string @(std::string_view) The path of the file, it could be a relative or absolute path.
----@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean
+---@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean argument, true if the file exists, false otherwise.
 ---@return self @(void)
 function FileUtils:isFileExist(filename, callback)
 end
@@ -405,9 +397,8 @@ end
 ---
 --- List all files in a directory async, off of the main cocos thread.
 ---
---- thread.
 ---@param dirPath string @(std::string_view) The path of the directory, it could be a relative or an absolute path.
----@param callback function @(std::function<void(std::vector<std::string>)>) The callback to be called once the list operation is complete. Will be called on the main cocos
+---@param callback function @(std::function<void(std::vector<std::string>)>) The callback to be called once the list operation is complete. Will be called on the main cocos thread.
 ---@return self @(void)
 function FileUtils:listFilesAsync(dirPath, callback)
 end
@@ -415,9 +406,8 @@ end
 ---
 --- List all files recursively in a directory, async off the main cocos thread.
 ---
---- Will be called on the main cocos thread.
 ---@param dirPath string @(std::string_view) The path of the directory, it could be a relative or an absolute path.
----@param callback function @(std::function<void(std::vector<std::string>)>) The callback to be called once the list operation is complete.
+---@param callback function @(std::function<void(std::vector<std::string>)>) The callback to be called once the list operation is complete. Will be called on the main cocos thread.
 ---@return self @(void)
 function FileUtils:listFilesRecursivelyAsync(dirPath, callback)
 end
@@ -442,9 +432,8 @@ end
 ---
 --- Removes a directory, async off the main cocos thread.
 ---
---- argument, true if the directory was successfully removed, false otherwise.
 ---@param dirPath string @(std::string_view) the path of the directory, it must be an absolute path
----@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean
+---@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean argument, true if the directory was successfully removed, false otherwise.
 ---@return self @(void)
 function FileUtils:removeDirectory(dirPath, callback)
 end
@@ -460,9 +449,8 @@ end
 ---
 --- Removes a file, async off the main cocos thread.
 ---
---- argument, true if the file was successfully removed, false otherwise.
 ---@param filepath string @(std::string_view) the path of the file to remove, it must be an absolute path
----@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean
+---@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean argument, true if the file was successfully removed, false otherwise.
 ---@return self @(void)
 function FileUtils:removeFile(filepath, callback)
 end
@@ -478,11 +466,10 @@ end
 ---
 --- Renames a file under the given directory, async off the main cocos thread.
 ---
---- argument, true if the file was successfully renamed, false otherwise.
 ---@param path string @(std::string_view) The parent directory path of the file, it must be an absolute path.
 ---@param oldname string @(std::string_view) The current name of the file.
 ---@param name string @(std::string_view) The new name of the file.
----@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean
+---@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean argument, true if the file was successfully renamed, false otherwise.
 ---@return self @(void)
 function FileUtils:renameFile(path, oldname, name, callback)
 end
@@ -490,10 +477,9 @@ end
 ---
 --- Renames a file under the given directory, async off the main cocos thread.
 ---
---- argument, true if the file was successfully renamed, false otherwise.
 ---@param oldfullpath string @(std::string_view) The current fullpath of the file. Includes path and name.
 ---@param newfullpath string @(std::string_view) The new fullpath of the file. Includes path and name.
----@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean
+---@param callback function @(std::function<void(bool)>) The function that will be called when the operation is complete. Will have one boolean argument, true if the file was successfully renamed, false otherwise.
 ---@return self @(void)
 function FileUtils:renameFile(oldfullpath, newfullpath, callback)
 end
@@ -573,11 +559,9 @@ end
 --- This function takes a std::string by value on purpose, to leverage move sematics.
 --- If you want to avoid a copy of your datastr, use std::movestd::forward if appropriate
 ---
---- function will be executed on the main cocos thread. It will have on boolean argument
---- signifying if the write was successful.
 ---@param dataStr string @(std::string) the string want to save
 ---@param fullPath string @(std::string_view) The full path to the file you want to save a string
----@param callback function @(std::function<void(bool)>) The function called once the string has been written to a file. This
+---@param callback function @(std::function<void(bool)>) The function called once the string has been written to a file. This function will be executed on the main cocos thread. It will have on boolean argument signifying if the write was successful.
 ---@return self @(void)
 function FileUtils:writeStringToFile(dataStr, fullPath, callback)
 end
@@ -594,12 +578,9 @@ end
 ---
 --- write a ValueMap into a plist file
 ---
---- *@param dict the ValueMap want to save
---- *@param fullPath The full path to the file you want to save a string
---- *@return bool
----@param dict table<string, cc.Value> @(cc::ValueMap)
----@param fullPath string @(std::string_view)
----@return boolean @(bool)
+---@param dict table<string, cc.Value> @(cc::ValueMap) the ValueMap want to save
+---@param fullPath string @(std::string_view) The full path to the file you want to save a string
+---@return boolean @(bool) bool
 function FileUtils:writeToFile(dict, fullPath)
 end
 
@@ -611,14 +592,9 @@ end
 --- This function takes ValueMap by value on purpose, to leverage move sematics.
 --- If you want to avoid a copy of your dict, use std::movestd::forward if appropriate
 ---
---- *@param dict The ValueMap that will be written to disk
---- *@param fullPath The absolute file path that the data will be written to
---- *@param callback The function that will be called when dict is written to disk. This
---- function will be executed on the main cocos thread. It will have on boolean argument
---- signifying if the write was successful.
----@param dict table<string, cc.Value> @(cc::ValueMap)
----@param fullPath string @(std::string_view)
----@param callback function @(std::function<void(bool)>)
+---@param dict table<string, cc.Value> @(cc::ValueMap) The ValueMap that will be written to disk
+---@param fullPath string @(std::string_view) The absolute file path that the data will be written to
+---@param callback function @(std::function<void(bool)>) The function that will be called when dict is written to disk. This function will be executed on the main cocos thread. It will have on boolean argument signifying if the write was successful.
 ---@return self @(void)
 function FileUtils:writeValueMapToFile(dict, fullPath, callback)
 end
@@ -626,12 +602,9 @@ end
 ---
 --- write ValueMap into a plist file
 ---
---- *@param dict the ValueMap want to save
---- *@param fullPath The full path to the file you want to save a string
---- *@return bool
----@param dict table<string, cc.Value> @(cc::ValueMap)
----@param fullPath string @(std::string_view)
----@return boolean @(bool)
+---@param dict table<string, cc.Value> @(cc::ValueMap) the ValueMap want to save
+---@param fullPath string @(std::string_view) The full path to the file you want to save a string
+---@return boolean @(bool) bool
 function FileUtils:writeValueMapToFile(dict, fullPath)
 end
 
@@ -643,14 +616,9 @@ end
 --- This function takes ValueVector by value on purpose, to leverage move sematics.
 --- If you want to avoid a copy of your dict, use std::movestd::forward if appropriate
 ---
---- *@param vecData The ValueVector that will be written to disk
---- *@param fullPath The absolute file path that the data will be written to
---- *@param callback The function that will be called when vecData is written to disk. This
---- function will be executed on the main cocos thread. It will have on boolean argument
---- signifying if the write was successful.
----@param vecData cc.Value[] @(cc::ValueVector)
----@param fullPath string @(std::string_view)
----@param callback function @(std::function<void(bool)>)
+---@param vecData cc.Value[] @(cc::ValueVector) The ValueVector that will be written to disk
+---@param fullPath string @(std::string_view) The absolute file path that the data will be written to
+---@param callback function @(std::function<void(bool)>) The function that will be called when vecData is written to disk. This function will be executed on the main cocos thread. It will have on boolean argument signifying if the write was successful.
 ---@return self @(void)
 function FileUtils:writeValueVectorToFile(vecData, fullPath, callback)
 end
@@ -658,12 +626,9 @@ end
 ---
 --- write ValueVector into a plist file
 ---
---- *@param vecData the ValueVector want to save
---- *@param fullPath The full path to the file you want to save a string
---- *@return bool
----@param vecData cc.Value[] @(cc::ValueVector)
----@param fullPath string @(std::string_view)
----@return boolean @(bool)
+---@param vecData cc.Value[] @(cc::ValueVector) the ValueVector want to save
+---@param fullPath string @(std::string_view) The full path to the file you want to save a string
+---@return boolean @(bool) bool
 function FileUtils:writeValueVectorToFile(vecData, fullPath)
 end
 

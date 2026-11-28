@@ -53,11 +53,10 @@ end
 --- - If you are running 1 Sequence of 7 actions, it will return 1.
 --- - If you are running 7 Sequences of 2 actions, it will return 7.
 ---
---- with a specific tag.
 --- @see getNumberOfRunningActionsInTarget
 ---@param target cc.Node @(const cc::Node*) A certain target.
 ---@param tag number @(int) Tag that will be searched.
----@return number @(size_t) The numbers of actions that are running in a certain target
+---@return number @(size_t) The numbers of actions that are running in a certain target with a specific tag.
 function ActionManager:getNumberOfRunningActionsInTargetByTag(target, tag)
 end
 

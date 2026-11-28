@@ -7,8 +7,7 @@ ccui.RadioButtonGroup = RadioButtonGroup
 
 ---
 --- Add a callback function which would be called when radio button is selected or unselected.
---- *@param callback A std::function with type @see `ccRadioButtonGroupCallback`
----@param callback function @(cc::ui::RadioButtonGroup::ccRadioButtonGroupCallback)
+---@param callback function @(cc::ui::RadioButtonGroup::ccRadioButtonGroupCallback) A std::function with type @see `ccRadioButtonGroupCallback`
 ---@return self @(void)
 function RadioButtonGroup:addEventListener(callback)
 end

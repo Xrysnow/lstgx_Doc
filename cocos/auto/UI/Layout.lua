@@ -22,29 +22,25 @@ end
 
 ---
 --- Query the layout's background color.
---- *@return Background color in Color3B.
----@return color3b_table @(const cc::Color3B&)
+---@return color3b_table @(const cc::Color3B&) Background color in Color3B.
 function Layout:getBackGroundColor()
 end
 
 ---
 --- Get the layout's background color opacity.
---- *@return Background color opacity value.
----@return number @(uint8_t)
+---@return number @(uint8_t) Background color opacity value.
 function Layout:getBackGroundColorOpacity()
 end
 
 ---
 --- Query the layout's background color type.
---- *@return The layout's background color type.
----@return ccui.Layout.BackGroundColorType @(cc::ui::Layout::BackGroundColorType)
+---@return ccui.Layout.BackGroundColorType @(cc::ui::Layout::BackGroundColorType) The layout's background color type.
 function Layout:getBackGroundColorType()
 end
 
 ---
 --- Get the layout's background color vector.
---- *@return Background color vector.
----@return vec2_table @(const cc::Vec2&)
+---@return vec2_table @(const cc::Vec2&) Background color vector.
 function Layout:getBackGroundColorVector()
 end
 
@@ -56,15 +52,13 @@ end
 
 ---
 --- Query background image's capInsets size.
---- *@return The background image capInsets.
----@return rect_table @(const cc::Rect&)
+---@return rect_table @(const cc::Rect&) The background image capInsets.
 function Layout:getBackGroundImageCapInsets()
 end
 
 ---
 --- Get color of layout's background image.
---- *@return Layout's background image color.
----@return color3b_table @(const cc::Color3B&)
+---@return color3b_table @(const cc::Color3B&) Layout's background image color.
 function Layout:getBackGroundImageColor()
 end
 
@@ -83,8 +77,7 @@ end
 
 ---
 --- Get the gradient background start color.
---- *@return  Gradient background start color value.
----@return color3b_table @(const cc::Color3B&)
+---@return color3b_table @(const cc::Color3B&) Gradient background start color value.
 function Layout:getBackGroundStartColor()
 end
 
@@ -97,8 +90,7 @@ end
 
 ---
 --- Query layout type.
---- *@return Get the layout type.
----@return ccui.Layout.Type @(cc::ui::Layout::Type)
+---@return ccui.Layout.Type @(cc::ui::Layout::Type) Get the layout type.
 function Layout:getLayoutType()
 end
 
@@ -108,8 +100,7 @@ end
 
 ---
 --- Query background image scale9 enable status.
---- *@return Whether background image is scale9 enabled or not.
----@return boolean @(bool)
+---@return boolean @(bool) Whether background image is scale9 enabled or not.
 function Layout:isBackGroundImageScale9Enabled()
 end
 
@@ -120,10 +111,7 @@ end
 function Layout:isClippingEnabled()
 end
 
----
---- *@return If focus loop is enabled, then it will return true, otherwise it returns false. The default value is
---- *false.
----@return boolean @(bool)
+---@return boolean @(bool) If focus loop is enabled, then it will return true, otherwise it returns false. The default value is false.
 function Layout:isLoopFocus()
 end
 
@@ -215,16 +203,14 @@ end
 
 ---
 --- Set layout's background image color.
---- *@param color Background color value in `Color3B`.
----@param color color3b_table @(cc::Color3B)
+---@param color color3b_table @(cc::Color3B) Background color value in `Color3B`.
 ---@return self @(void)
 function Layout:setBackGroundImageColor(color)
 end
 
 ---
 --- Set opacity of background image.
---- *@param opacity Background image opacity in GLubyte.
----@param opacity number @(uint8_t)
+---@param opacity number @(uint8_t) Background image opacity in GLubyte.
 ---@return self @(void)
 function Layout:setBackGroundImageOpacity(opacity)
 end
@@ -251,31 +237,26 @@ end
 --- Change the clipping type of layout.
 --- On default, the clipping type is `ClippingType::STENCIL`.
 --- @see `ClippingType`
---- *@param type The clipping type of layout.
----@param type ccui.Layout.ClippingType @(cc::ui::Layout::ClippingType)
+---@param type ccui.Layout.ClippingType @(cc::ui::Layout::ClippingType) The clipping type of layout.
 ---@return self @(void)
 function Layout:setClippingType(type)
 end
 
 ---
 --- Change the layout type.
---- *@param type Layout type.
----@param type ccui.Layout.Type @(cc::ui::Layout::Type)
+---@param type ccui.Layout.Type @(cc::ui::Layout::Type) Layout type.
 ---@return self @(void)
 function Layout:setLayoutType(type)
 end
 
 ---
 --- If a layout is loop focused which means that the focus movement will be inside the layout
---- *@param loop  pass true to let the focus movement loop inside the layout
----@param loop boolean @(bool)
+---@param loop boolean @(bool) pass true to let the focus movement loop inside the layout
 ---@return self @(void)
 function Layout:setLoopFocus(loop)
 end
 
----
---- *@param pass To specify whether the layout pass its focus to its child
----@param pass boolean @(bool)
+---@param pass boolean @(bool) To specify whether the layout pass its focus to its child
 ---@return self @(void)
 function Layout:setPassFocusToChild(pass)
 end

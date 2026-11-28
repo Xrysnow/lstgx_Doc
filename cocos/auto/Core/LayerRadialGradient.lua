@@ -104,13 +104,12 @@ function LayerRadialGradient:setStartOpacity(opacity)
 end
 
 --- Create a LayerRadialGradient
---- starts outside of that amount)
 --- (static)
 ---@param startColor color4b_table @(cc::Color4B) the inner color of the gradient
 ---@param endColor color4b_table @(cc::Color4B) the out color of the gradient
 ---@param radius number @(float) the radius of the gradient(length from center of gradient to outer color)
 ---@param center vec2_table @(cc::Vec2) the position of the center of the gradient
----@param expand number @(float) an alpha value(0.f-1.f) that specifies how much of that radius in only inner color(the gradient
+---@param expand number @(float) an alpha value(0.f-1.f) that specifies how much of that radius in only inner color(the gradient starts outside of that amount)
 ---@return cc.LayerRadialGradient @(cc::IntrusivePtr<cc::LayerRadialGradient>)
 function LayerRadialGradient:create(startColor, endColor, radius, center, expand)
 end

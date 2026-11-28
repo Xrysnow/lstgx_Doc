@@ -14,11 +14,7 @@ cc.PhysicsBody = PhysicsBody
 ---
 --- @brief Add mass to body.
 ---
---- if mass == PHYSICS_INFINITY, _mass will be PHYSICS_INFINITY.
---- if mass == -PHYSICS_INFINITY, _mass will not change.
---- if mass + _mass <= 0, _mass will equal to MASS_DEFAULT(1.0)
---- other wise, mass = mass + _mass;
----@param mass number @(float) If _mass(mass of the body) == PHYSICS_INFINITY, it remains.
+---@param mass number @(float) If _mass(mass of the body) == PHYSICS_INFINITY, it remains. if mass == PHYSICS_INFINITY, _mass will be PHYSICS_INFINITY. if mass == -PHYSICS_INFINITY, _mass will not change. if mass + _mass <= 0, _mass will equal to MASS_DEFAULT(1.0) other wise, mass = mass + _mass;
 ---@return self @(void)
 function PhysicsBody:addMass(mass)
 end
@@ -26,11 +22,7 @@ end
 ---
 --- @brief Add moment of inertia to body.
 ---
---- if moment == PHYSICS_INFINITY, _moment will be PHYSICS_INFINITY.
---- if moment == -PHYSICS_INFINITY, _moment will not change.
---- if moment + _moment <= 0, _moment will equal to MASS_DEFAULT(1.0)
---- other wise, moment = moment + _moment;
----@param moment number @(float) If _moment(moment of the body) == PHYSICS_INFINITY, it remains.
+---@param moment number @(float) If _moment(moment of the body) == PHYSICS_INFINITY, it remains. if moment == PHYSICS_INFINITY, _moment will be PHYSICS_INFINITY. if moment == -PHYSICS_INFINITY, _moment will not change. if moment + _moment <= 0, _moment will equal to MASS_DEFAULT(1.0) other wise, moment = moment + _moment;
 ---@return self @(void)
 function PhysicsBody:addMoment(moment)
 end
@@ -266,8 +258,7 @@ end
 ---
 --- Remove all shapes.
 ---
---- true.
----@param reduceMassAndMoment boolean @(bool) If this is true, the body mass and moment will be reduced by shape. The default is
+---@param reduceMassAndMoment boolean @(bool) If this is true, the body mass and moment will be reduced by shape. The default is true.
 ---@return self @(void)
 function PhysicsBody:removeAllShapes(reduceMassAndMoment)
 end
@@ -275,7 +266,6 @@ end
 ---
 --- Remove all shapes.
 ---
---- true.
 ---@return self @(void)
 function PhysicsBody:removeAllShapes()
 end
@@ -287,25 +277,22 @@ end
 
 ---
 --- @brief Remove a shape from body.
---- true.
 ---@param tag number @(int) The tag of the shape to be removed.
----@param reduceMassAndMoment boolean @(bool) If this is true, the body mass and moment will be reduced by shape. The default is
+---@param reduceMassAndMoment boolean @(bool) If this is true, the body mass and moment will be reduced by shape. The default is true.
 ---@return self @(void)
 function PhysicsBody:removeShape(tag, reduceMassAndMoment)
 end
 
 ---
 --- @brief Remove a shape from body.
---- true.
 ---@param shape cc.PhysicsShape @(cc::PhysicsShape*) Shape the shape to be removed.
----@param reduceMassAndMoment boolean @(bool) If this is true, the body mass and moment will be reduced by shape. The default is
+---@param reduceMassAndMoment boolean @(bool) If this is true, the body mass and moment will be reduced by shape. The default is true.
 ---@return self @(void)
 function PhysicsBody:removeShape(shape, reduceMassAndMoment)
 end
 
 ---
 --- @brief Remove a shape from body.
---- true.
 ---@param tag number @(int) The tag of the shape to be removed.
 ---@return self @(void)
 function PhysicsBody:removeShape(tag)
@@ -313,7 +300,6 @@ end
 
 ---
 --- @brief Remove a shape from body.
---- true.
 ---@param shape cc.PhysicsShape @(cc::PhysicsShape*) Shape the shape to be removed.
 ---@return self @(void)
 function PhysicsBody:removeShape(shape)

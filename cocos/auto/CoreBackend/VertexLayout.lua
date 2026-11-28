@@ -31,12 +31,11 @@ end
 
 ---
 --- Set attribute values to name.
---- directly as fixed-point values (false) when they are accessed.
 ---@param name string @(std::string_view) Specifies the attribute name.
 ---@param index number @(std::size_t) Specifies the index of the generic vertex attribute to be modified.
 ---@param format ccb.VertexFormat @(cc::backend::VertexFormat) Specifies how the vertex attribute data is laid out in memory.
 ---@param offset number @(std::size_t) Specifies the byte offset to the first component of the first generic vertex attribute.
----@param needToBeNormallized boolean @(bool) Specifies whether fixed-point data values should be normalized (true) or converted
+---@param needToBeNormallized boolean @(bool) Specifies whether fixed-point data values should be normalized (true) or converted directly as fixed-point values (false) when they are accessed.
 ---@return ccb.VertexLayout @self
 function VertexLayout:setAttribute(name, index, format, offset, needToBeNormallized)
 end

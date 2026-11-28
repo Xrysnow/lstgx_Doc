@@ -6,8 +6,7 @@ ccui.CheckBox = CheckBox
 
 ---
 --- *Add a callback function which would be called when checkbox is selected or unselected.
---- *@param callback A std::function with type @see `ccCheckBoxCallback`
----@param callback function @(cc::ui::CheckBox::ccCheckBoxCallback)
+---@param callback function @(cc::ui::CheckBox::ccCheckBoxCallback) A std::function with type @see `ccCheckBoxCallback`
 ---@return self @(void)
 function CheckBox:addEventListener(callback)
 end

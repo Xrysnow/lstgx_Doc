@@ -8,8 +8,7 @@ ccui.TextField = TextField
 
 ---
 --- Add a event listener to TextField, when some predefined event happens, the callback will be called.
---- *@param callback A callback function with type of `ccTextFieldCallback`.
----@param callback function @(cc::ui::TextField::ccTextFieldCallback)
+---@param callback function @(cc::ui::TextField::ccTextFieldCallback) A callback function with type of `ccTextFieldCallback`.
 ---@return self @(void)
 function TextField:addEventListener(callback)
 end
@@ -99,8 +98,7 @@ end
 
 ---
 --- *Query the content of TextField.
---- *@return The string value of TextField.
----@return string @(std::string_view)
+---@return string @(std::string_view) The string value of TextField.
 function TextField:getString()
 end
 
@@ -269,8 +267,7 @@ end
 
 ---
 --- *Change content of TextField.
---- *@param text A string content.
----@param text string @(std::string_view)
+---@param text string @(std::string_view) A string content.
 ---@return self @(void)
 function TextField:setString(text)
 end

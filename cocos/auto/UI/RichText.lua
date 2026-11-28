@@ -12,15 +12,13 @@ end
 
 ---
 --- @brief Rearrange all RichElement in the RichText.
---- It's usually called internally.
----@param force boolean @(bool) Force the formatting of the contents
+---@param force boolean @(bool) Force the formatting of the contents It's usually called internally.
 ---@return self @(void)
 function RichText:formatText(force)
 end
 
 ---
 --- @brief Rearrange all RichElement in the RichText.
---- It's usually called internally.
 ---@return self @(void)
 function RichText:formatText()
 end

@@ -278,10 +278,8 @@ end
 --- 
 --- Sets the AudioSource's directional volume cones. Together with AudioSource:setDirection,
 --- the cone angles allow for the AudioSource's volume to vary depending on its direction.
---- The AudioSource will play at normal volume if the listener is inside the cone defined by this angle.
---- The AudioSource will play at a volume between the normal and outer volumes, if the listener is in between the cones defined by the inner and outer angles.
----@param innerAngle number @(float) The inner angle from the AudioSource's direction, in radians.
----@param outerAngle number @(float) The outer angle from the AudioSource's direction, in radians.
+---@param innerAngle number @(float) The inner angle from the AudioSource's direction, in radians. The AudioSource will play at normal volume if the listener is inside the cone defined by this angle.
+---@param outerAngle number @(float) The outer angle from the AudioSource's direction, in radians. The AudioSource will play at a volume between the normal and outer volumes, if the listener is in between the cones defined by the inner and outer angles.
 ---@param outerVolume number @(float) The AudioSource's volume when the listener is outside both the inner and outer cone angles.
 ---@param outerHighGain number @(float) AL_CONE_OUTER_GAINHF in exf.
 ---@return nil @(void)
@@ -368,10 +366,7 @@ end
 
 --- 
 --- Sets the pitch of the AudioSource.
---- Each reduction by 50 percent equals a pitch shift of -12 semitones (one octave reduction).
---- Each doubling equals a pitch shift of 12 semitones (one octave increase).
---- Zero is not a legal value.
----@param value number @(float) Calculated with regard to 1 being the base pitch.
+---@param value number @(float) Calculated with regard to 1 being the base pitch. Each reduction by 50 percent equals a pitch shift of -12 semitones (one octave reduction). Each doubling equals a pitch shift of 12 semitones (one octave increase). Zero is not a legal value.
 ---@return nil @(void)
 function AudioSource:setPitch(value)
 end
@@ -389,8 +384,7 @@ end
 --- 
 --- The parameters, combined with the current DistanceModel, affect how the AudioSource's volume attenuates based on distance.
 --- Distance attenuation is only applicable to Sources based on mono (rather than stereo) audio.
---- this is the minimum distance before the AudioSource is no longer attenuated.
----@param value number @(float) The new reference attenuation distance. If the current DistanceModel is clamped,
+---@param value number @(float) The new reference attenuation distance. If the current DistanceModel is clamped, this is the minimum distance before the AudioSource is no longer attenuated.
 ---@return nil @(void)
 function AudioSource:setReferenceDistance(value)
 end

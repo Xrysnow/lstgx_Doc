@@ -10,8 +10,7 @@ ccui.ListView = ListView
 
 ---
 --- Add an event click callback to ListView, then one item of Listview is clicked, the callback will be called.
---- *@param callback A callback function with type of `ccListViewCallback`.
----@param callback function @(cc::ui::ListView::ccListViewCallback)
+---@param callback function @(cc::ui::ListView::ccListViewCallback) A callback function with type of `ccListViewCallback`.
 ---@return self @(void)
 function ListView:addEventListener(callback)
 end
@@ -91,8 +90,7 @@ end
 
 ---
 --- Return all items in a ListView.
---- *@returns A vector of widget pointers.
----@return cc.ui.Widget [] @(cc::RefVector<cc::ui::Widget *>&)
+---@return cc.ui.Widget [] @(cc::RefVector<cc::ui::Widget *>&) A vector of widget pointers.
 function ListView:getItems()
 end
 
@@ -170,8 +168,7 @@ end
 
 ---
 --- Insert a default item(create by cloning model) into listview at a give index.
---- *@param index  An index in ssize_t.
----@param index number @(ssize_t)
+---@param index number @(ssize_t) An index in ssize_t.
 ---@return self @(void)
 function ListView:insertDefaultItem(index)
 end
@@ -187,8 +184,7 @@ end
 
 ---
 --- Insert a  custom item into the end of ListView.
---- *@param item An item in `Widget*`.
----@param item cc.ui.Widget @(cc::ui::Widget*)
+---@param item cc.ui.Widget @(cc::ui::Widget*) An item in `Widget*`.
 ---@return self @(void)
 function ListView:pushBackCustomItem(item)
 end
@@ -335,9 +331,8 @@ end
 
 ---
 --- Create an empty ListView.
---- *@return A ListView instance.
 --- (static)
----@return ccui.ListView @(cc::IntrusivePtr<cc::ui::ListView>)
+---@return ccui.ListView @(cc::IntrusivePtr<cc::ui::ListView>) A ListView instance.
 function ListView:create()
 end
 

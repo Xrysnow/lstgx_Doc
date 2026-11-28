@@ -32,9 +32,8 @@ end
 --- Sets a new texture with a rect. The rect is in Points.
 --- @since v0.99.4
 ---
---- 8 @param rect A given rect, in points.
 ---@param texture cc.Texture2D @(cc::Texture2D*) A given texture.
----@param rect rect_table @(cc::Rect)
+---@param rect rect_table @(cc::Rect) A given rect, in points.
 ---@return self @(void)
 function ParticleSystemQuad:setTextureWithRect(texture, rect)
 end

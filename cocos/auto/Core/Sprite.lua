@@ -45,8 +45,7 @@ end
 ---
 --- Returns the batch node object if this sprite is rendered by SpriteBatchNode.
 ---
---- nullptr if the sprite isn't used batch node.
----@return cc.SpriteBatchNode @(cc::SpriteBatchNode*) The SpriteBatchNode object if this sprite is rendered by SpriteBatchNode,
+---@return cc.SpriteBatchNode @(cc::SpriteBatchNode*) The SpriteBatchNode object if this sprite is rendered by SpriteBatchNode, nullptr if the sprite isn't used batch node.
 function Sprite:getBatchNode()
 end
 
@@ -174,8 +173,7 @@ end
 ---
 --- After initialization, the offset will be (0,0).
 ---
---- You can use a Texture2D object for many sprites.
----@param texture cc.Texture2D @(cc::Texture2D*) A pointer to an existing Texture2D object.
+---@param texture cc.Texture2D @(cc::Texture2D*) A pointer to an existing Texture2D object. You can use a Texture2D object for many sprites.
 ---@param rect rect_table @(cc::Rect) Only the contents inside rect of this texture will be applied for this sprite.
 ---@return boolean @(bool) True if the sprite is initialized properly, false otherwise.
 function Sprite:initWithTexture(texture, rect)
@@ -186,8 +184,7 @@ end
 ---
 --- After initialization, the rect used will be the size of the texture, and the offset will be (0,0).
 ---
---- You can use a Texture2D object for many sprites.
----@param texture cc.Texture2D @(cc::Texture2D*) A pointer to an existing Texture2D object.
+---@param texture cc.Texture2D @(cc::Texture2D*) A pointer to an existing Texture2D object. You can use a Texture2D object for many sprites.
 ---@return boolean @(bool) True if the sprite is initialized properly, false otherwise.
 function Sprite:initWithTexture(texture)
 end
@@ -464,9 +461,8 @@ end
 ---
 --- After creation, the offset will be (0,0).
 ---
---- You can use a Texture2D object for many sprites.
 --- (static)
----@param texture cc.Texture2D @(cc::Texture2D*) A pointer to an existing Texture2D object.
+---@param texture cc.Texture2D @(cc::Texture2D*) A pointer to an existing Texture2D object. You can use a Texture2D object for many sprites.
 ---@param rect rect_table @(cc::Rect) Only the contents inside the rect of this texture will be applied for this sprite.
 ---@param rotated boolean @(bool) Whether or not the rect is rotated.
 ---@return cc.Sprite @(cc::IntrusivePtr<cc::Sprite>) An owned sprite object.
@@ -478,9 +474,8 @@ end
 ---
 --- After creation, the offset will be (0,0).
 ---
---- You can use a Texture2D object for many sprites.
 --- (static)
----@param texture cc.Texture2D @(cc::Texture2D*) A pointer to an existing Texture2D object.
+---@param texture cc.Texture2D @(cc::Texture2D*) A pointer to an existing Texture2D object. You can use a Texture2D object for many sprites.
 ---@param rect rect_table @(cc::Rect) Only the contents inside the rect of this texture will be applied for this sprite.
 ---@return cc.Sprite @(cc::IntrusivePtr<cc::Sprite>) An owned sprite object.
 function Sprite:createWithTexture(texture, rect)

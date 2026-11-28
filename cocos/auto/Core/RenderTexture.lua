@@ -334,8 +334,7 @@ end
 
 --- Flag: Use stack matrix computed from scene hierarchy or generate new modelView and projection matrix.
 ---
---- projection matrix.
----@param keepMatrix boolean @(bool) Whether or not use stack matrix computed from scene hierarchy or generate new modelView and
+---@param keepMatrix boolean @(bool) Whether or not use stack matrix computed from scene hierarchy or generate new modelView and projection matrix.
 ---@return self @(void)
 function RenderTexture:setKeepMatrix(keepMatrix)
 end

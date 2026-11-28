@@ -591,10 +591,8 @@ end
 --- Resets the particle system and then advances the particle system and make it seem like it ran for this many
 --- seconds. The frame rate used for simulation accuracy is the director's animation interval.
 ---
---- accurate the simulation will be at the cost of performance. value of -1 means
---- (SIMULATION_USE_GAME_ANIMATION_INTERVAL)
 ---@param seconds number @(float) Seconds to advance. value of -1 means (SIMULATION_USE_PARTICLE_LIFETIME)
----@param frameRate number @(float) Frame rate to run the simulation with (preferred: 30.0) The higher this value is the more
+---@param frameRate number @(float) Frame rate to run the simulation with (preferred: 30.0) The higher this value is the more accurate the simulation will be at the cost of performance. value of -1 means (SIMULATION_USE_GAME_ANIMATION_INTERVAL)
 ---@return self @(void)
 function ParticleSystem:resimulate(seconds, frameRate)
 end
@@ -602,8 +600,6 @@ end
 --- Resets the particle system and then advances the particle system and make it seem like it ran for this many
 --- seconds. The frame rate used for simulation accuracy is the director's animation interval.
 ---
---- accurate the simulation will be at the cost of performance. value of -1 means
---- (SIMULATION_USE_GAME_ANIMATION_INTERVAL)
 ---@param seconds number @(float) Seconds to advance. value of -1 means (SIMULATION_USE_PARTICLE_LIFETIME)
 ---@return self @(void)
 function ParticleSystem:resimulate(seconds)
@@ -612,8 +608,6 @@ end
 --- Resets the particle system and then advances the particle system and make it seem like it ran for this many
 --- seconds. The frame rate used for simulation accuracy is the director's animation interval.
 ---
---- accurate the simulation will be at the cost of performance. value of -1 means
---- (SIMULATION_USE_GAME_ANIMATION_INTERVAL)
 ---@return self @(void)
 function ParticleSystem:resimulate()
 end
@@ -638,8 +632,7 @@ end
 
 --- Add a particle animation descriptor with an index.
 ---
---- pervious animation descriptor
----@param indexOfDescriptor number @(unsigned short) Index of the animation to be added, adding to the same index will just override the
+---@param indexOfDescriptor number @(unsigned short) Index of the animation to be added, adding to the same index will just override the pervious animation descriptor
 ---@param time number @(float) length of the animation in seconds
 ---@param timeVariance number @(float) Time randomly selected for each different particle added on the animation length
 ---@param indices number[] @(std::vector<unsigned short>) An array of the indicies
@@ -650,8 +643,7 @@ end
 
 --- Add a particle animation descriptor with an index.
 ---
---- pervious animation descriptor
----@param indexOfDescriptor number @(unsigned short) Index of the animation to be added, adding to the same index will just override the
+---@param indexOfDescriptor number @(unsigned short) Index of the animation to be added, adding to the same index will just override the pervious animation descriptor
 ---@param time number @(float) length of the animation in seconds
 ---@param timeVariance number @(float) Time randomly selected for each different particle added on the animation length
 ---@param indices number[] @(std::vector<unsigned short>) An array of the indicies
@@ -1166,18 +1158,14 @@ end
 
 --- Advance the particle system and make it seem like it ran for this many seconds.
 ---
---- accurate the simulation will be at the cost of performance. value of -1 means
---- (SIMULATION_USE_GAME_ANIMATION_INTERVAL)
 ---@param seconds number @(float) Seconds to advance. value of -1 means (SIMULATION_USE_PARTICLE_LIFETIME)
----@param frameRate number @(float) Frame rate to run the simulation with (preferred: 30.0) The higher this value is the more
+---@param frameRate number @(float) Frame rate to run the simulation with (preferred: 30.0) The higher this value is the more accurate the simulation will be at the cost of performance. value of -1 means (SIMULATION_USE_GAME_ANIMATION_INTERVAL)
 ---@return self @(void)
 function ParticleSystem:simulate(seconds, frameRate)
 end
 
 --- Advance the particle system and make it seem like it ran for this many seconds.
 ---
---- accurate the simulation will be at the cost of performance. value of -1 means
---- (SIMULATION_USE_GAME_ANIMATION_INTERVAL)
 ---@param seconds number @(float) Seconds to advance. value of -1 means (SIMULATION_USE_PARTICLE_LIFETIME)
 ---@return self @(void)
 function ParticleSystem:simulate(seconds)
@@ -1185,8 +1173,6 @@ end
 
 --- Advance the particle system and make it seem like it ran for this many seconds.
 ---
---- accurate the simulation will be at the cost of performance. value of -1 means
---- (SIMULATION_USE_GAME_ANIMATION_INTERVAL)
 ---@return self @(void)
 function ParticleSystem:simulate()
 end
@@ -1238,13 +1224,10 @@ end
 ---
 --- The default angle offset of the circle is 0 and the default angle of the circle is 360
 ---
---- towards the edge of the circle more often the greater the value is; If the value is lower than 1.0 then particles
---- will bias towards the center of the circle more often the closer the value is to 0.0; If the value is exactly 1.0
---- then there will be no bias behaviour.
 --- (static)
 ---@param pos vec2_table @(cc::Vec2) Position of the emission shape in local space.
 ---@param radius number @(float) Radius of the circle.
----@param edgeBias number @(float) circle edge center bias value, If the value is greater than 1.0 then particles will bias
+---@param edgeBias number @(float) circle edge center bias value, If the value is greater than 1.0 then particles will bias towards the edge of the circle more often the greater the value is; If the value is lower than 1.0 then particles will bias towards the center of the circle more often the closer the value is to 0.0; If the value is exactly 1.0 then there will be no bias behaviour.
 ---@return cc.EmissionShape @(cc::EmissionShape)
 function ParticleSystem:createCircleShape(pos, radius, edgeBias)
 end
@@ -1253,9 +1236,6 @@ end
 ---
 --- The default angle offset of the circle is 0 and the default angle of the circle is 360
 ---
---- towards the edge of the circle more often the greater the value is; If the value is lower than 1.0 then particles
---- will bias towards the center of the circle more often the closer the value is to 0.0; If the value is exactly 1.0
---- then there will be no bias behaviour.
 --- (static)
 ---@param pos vec2_table @(cc::Vec2) Position of the emission shape in local space.
 ---@param radius number @(float) Radius of the circle.
@@ -1267,15 +1247,12 @@ end
 ---
 --- The default angle offset of the circle is 0 and the default angle of the circle is 360
 ---
---- towards the edge of the circle more often the greater the value is; If the value is lower than 1.0 then particles
---- will bias towards the center of the circle more often the closer the value is to 0.0; If the value is exactly 1.0
---- then there will be no bias behaviour.
 --- (static)
 ---@param pos vec2_table @(cc::Vec2) Position of the emission shape in local space.
 ---@param radius number @(float) Radius of the circle.
 ---@param offset number @(float) Cone offset angle in degrees.
 ---@param angle number @(float) Cone angle in degrees.
----@param edgeBias number @(float) circle edge center bias value, If the value is greater than 1.0 then particles will bias
+---@param edgeBias number @(float) circle edge center bias value, If the value is greater than 1.0 then particles will bias towards the edge of the circle more often the greater the value is; If the value is lower than 1.0 then particles will bias towards the center of the circle more often the closer the value is to 0.0; If the value is exactly 1.0 then there will be no bias behaviour.
 ---@return cc.EmissionShape @(cc::EmissionShape)
 function ParticleSystem:createConeShape(pos, radius, offset, angle, edgeBias)
 end
@@ -1284,9 +1261,6 @@ end
 ---
 --- The default angle offset of the circle is 0 and the default angle of the circle is 360
 ---
---- towards the edge of the circle more often the greater the value is; If the value is lower than 1.0 then particles
---- will bias towards the center of the circle more often the closer the value is to 0.0; If the value is exactly 1.0
---- then there will be no bias behaviour.
 --- (static)
 ---@param pos vec2_table @(cc::Vec2) Position of the emission shape in local space.
 ---@param radius number @(float) Radius of the circle.
@@ -1300,16 +1274,13 @@ end
 ---
 --- The default angle offset of the torus is 0 and the default angle of the torus is 360
 ---
---- towards the edge of the torus more often the greater the value is; If the value is lower than 1.0 then particles
---- will bias towards the center of the torus more often the closer the value is to 0.0; If the value is exactly 1.0
---- then there will be no bias behaviour.
 --- (static)
 ---@param pos vec2_table @(cc::Vec2) Position of the emission shape in local space.
 ---@param innerRadius number @(float) Inner radius offset of the torus.
 ---@param outerRadius number @(float) Outer radius of the torus.
 ---@param offset number @(float) Cone offset angle in degrees.
 ---@param angle number @(float) Cone angle in degrees.
----@param edgeBias number @(float) torus edge center bias value, If the value is greater than 1.0 then particles will bias
+---@param edgeBias number @(float) torus edge center bias value, If the value is greater than 1.0 then particles will bias towards the edge of the torus more often the greater the value is; If the value is lower than 1.0 then particles will bias towards the center of the torus more often the closer the value is to 0.0; If the value is exactly 1.0 then there will be no bias behaviour.
 ---@return cc.EmissionShape @(cc::EmissionShape)
 function ParticleSystem:createConeTorusShape(pos, innerRadius, outerRadius, offset, angle, edgeBias)
 end
@@ -1318,9 +1289,6 @@ end
 ---
 --- The default angle offset of the torus is 0 and the default angle of the torus is 360
 ---
---- towards the edge of the torus more often the greater the value is; If the value is lower than 1.0 then particles
---- will bias towards the center of the torus more often the closer the value is to 0.0; If the value is exactly 1.0
---- then there will be no bias behaviour.
 --- (static)
 ---@param pos vec2_table @(cc::Vec2) Position of the emission shape in local space.
 ---@param innerRadius number @(float) Inner radius offset of the torus.
@@ -1414,14 +1382,11 @@ end
 ---
 --- The default angle offset of the torus is 0 and the default angle of the torus is 360
 ---
---- towards the edge of the torus more often the greater the value is; If the value is lower than 1.0 then particles
---- will bias towards the center of the torus more often the closer the value is to 0.0; If the value is exactly 1.0
---- then there will be no bias behaviour.
 --- (static)
 ---@param pos vec2_table @(cc::Vec2) Position of the emission shape in local space.
 ---@param innerRadius number @(float) Inner radius offset of the torus.
 ---@param outerRadius number @(float) Outer radius of the torus.
----@param edgeBias number @(float) torus edge center bias value, If the value is greater than 1.0 then particles will bias
+---@param edgeBias number @(float) torus edge center bias value, If the value is greater than 1.0 then particles will bias towards the edge of the torus more often the greater the value is; If the value is lower than 1.0 then particles will bias towards the center of the torus more often the closer the value is to 0.0; If the value is exactly 1.0 then there will be no bias behaviour.
 ---@return cc.EmissionShape @(cc::EmissionShape)
 function ParticleSystem:createTorusShape(pos, innerRadius, outerRadius, edgeBias)
 end
@@ -1430,9 +1395,6 @@ end
 ---
 --- The default angle offset of the torus is 0 and the default angle of the torus is 360
 ---
---- towards the edge of the torus more often the greater the value is; If the value is lower than 1.0 then particles
---- will bias towards the center of the torus more often the closer the value is to 0.0; If the value is exactly 1.0
---- then there will be no bias behaviour.
 --- (static)
 ---@param pos vec2_table @(cc::Vec2) Position of the emission shape in local space.
 ---@param innerRadius number @(float) Inner radius offset of the torus.

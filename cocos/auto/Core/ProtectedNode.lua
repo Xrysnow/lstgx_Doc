@@ -130,8 +130,7 @@ end
 
 ---
 --- Creates a ProtectedNode with no argument.
---- *@return A instance of ProtectedNode.
 --- (static)
----@return cc.ProtectedNode @(cc::IntrusivePtr<cc::ProtectedNode>)
+---@return cc.ProtectedNode @(cc::IntrusivePtr<cc::ProtectedNode>) A instance of ProtectedNode.
 function ProtectedNode:create()
 end

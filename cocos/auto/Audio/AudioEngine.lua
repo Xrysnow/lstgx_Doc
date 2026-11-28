@@ -85,9 +85,8 @@ end
 
 --- 
 --- Gets the orientation of the listener.
---- vector and the up vector of the listener orientation.
 --- (static)
----@return cc.Vec3, 2[] @(std::array<cc::Vec3, 2>) A vector array of size 2 containing the forward
+---@return cc.Vec3, 2[] @(std::array<cc::Vec3, 2>) A vector array of size 2 containing the forward vector and the up vector of the listener orientation.
 function AudioEngine:getOrientation()
 end
 

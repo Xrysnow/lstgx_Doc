@@ -7,9 +7,8 @@ ccui.Helper = Helper
 
 ---
 --- Change the active property of Layout's @see `LayoutComponent`
---- *@param active A boolean value.
 --- (static)
----@param active boolean @(bool)
+---@param active boolean @(bool) A boolean value.
 ---@return self @(void)
 function Helper:changeLayoutSystemActiveState(active)
 end
@@ -27,10 +26,9 @@ end
 ---
 --- Refresh object and it's children layout state
 ---
---- *@param rootNode   A Node* or Node* descendant instance pointer.
 ---
 --- (static)
----@param rootNode cc.Node @(cc::Node*)
+---@param rootNode cc.Node @(cc::Node*) A Node* or Node* descendant instance pointer.
 ---@return self @(void)
 function Helper:doLayout(rootNode)
 end
@@ -50,26 +48,20 @@ end
 ---
 --- *@brief  restrict capInsetSize, when the capInsets's width is larger than the textureSize, it will restrict to 0,
 --- the height goes the same way as width.
---- *@param  capInsets A user defined capInsets.
---- *@param  textureSize  The size of a scale9enabled texture
---- *@return a restricted capInset.
 --- (static)
----@param capInsets rect_table @(cc::Rect)
----@param textureSize vec2_table @(cc::Vec2)
----@return rect_table @(cc::Rect)
+---@param capInsets rect_table @(cc::Rect) A user defined capInsets.
+---@param textureSize vec2_table @(cc::Vec2) The size of a scale9enabled texture
+---@return rect_table @(cc::Rect) a restricted capInset.
 function Helper:restrictCapInsetRect(capInsets, textureSize)
 end
 
 ---
 --- Find a widget with a specific action tag from root widget
 --- This search will be recursive through all child widgets.
---- *@param root The be searched root widget.
---- *@param tag The widget action's tag.
---- *@return Widget instance pointer.
 --- (static)
----@param root cc.ui.Widget @(cc::ui::Widget*)
----@param tag number @(int)
----@return cc.ui.Widget @(cc::ui::Widget*)
+---@param root cc.ui.Widget @(cc::ui::Widget*) The be searched root widget.
+---@param tag number @(int) The widget action's tag.
+---@return cc.ui.Widget @(cc::ui::Widget*) Widget instance pointer.
 function Helper:seekActionWidgetByActionTag(root, tag)
 end
 

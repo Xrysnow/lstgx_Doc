@@ -129,9 +129,8 @@ end
 
 ---
 --- Create an empty LoadingBar.
---- *@return A LoadingBar instance.
 --- (static)
----@return ccui.LoadingBar @(cc::IntrusivePtr<cc::ui::LoadingBar>)
+---@return ccui.LoadingBar @(cc::IntrusivePtr<cc::ui::LoadingBar>) A LoadingBar instance.
 function LoadingBar:create()
 end
 

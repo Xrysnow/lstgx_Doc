@@ -226,8 +226,7 @@ end
 ---
 --- Sets the source blending function.
 ---
---- {BlendFactor::ONE, BlendFactor::ONE}, {BlendFactor::SRC_ALPHA, BlendFactor::ONE_MINUS_SRC_ALPHA}.
----@param blendFunc cc.BlendFunc @(cc::BlendFunc) A structure with source and destination factor to specify pixel arithmetic. e.g.
+---@param blendFunc cc.BlendFunc @(cc::BlendFunc) A structure with source and destination factor to specify pixel arithmetic. e.g. {BlendFactor::ONE, BlendFactor::ONE}, {BlendFactor::SRC_ALPHA, BlendFactor::ONE_MINUS_SRC_ALPHA}.
 ---@return self @(void)
 function Text:setBlendFunc(blendFunc)
 end

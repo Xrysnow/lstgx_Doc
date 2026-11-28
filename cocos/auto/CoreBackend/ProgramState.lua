@@ -109,17 +109,15 @@ end
 
 ---
 --- Updates uniformID, it's part of materialID for batch draw
---- this function after any unstable uniforms set
 --- @remark If your custom shader uniform not stable, you needs call this function to update uniformID for
 --- render to generate a different materialID
----@param uniformID number @(int) if not -1, will compute with uniform buffer by XXH32 algorithm and should call
+---@param uniformID number @(int) if not -1, will compute with uniform buffer by XXH32 algorithm and should call this function after any unstable uniforms set
 ---@return self @(void)
 function ProgramState:updateUniformID(uniformID)
 end
 
 ---
 --- Updates uniformID, it's part of materialID for batch draw
---- this function after any unstable uniforms set
 --- @remark If your custom shader uniform not stable, you needs call this function to update uniformID for
 --- render to generate a different materialID
 ---@return self @(void)

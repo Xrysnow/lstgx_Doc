@@ -28,19 +28,19 @@ local PixelFormat = {
 	ATC_EXPLICIT_ALPHA = 11,
 	--- ATITC-compressed texture: ATC_INTERPOLATED_ALPHA
 	ATC_INTERPOLATED_ALPHA = 12,
-	--- < ASTC 4x4 8.0 BPP
+	--- ASTC 4x4 8.0 BPP
 	ASTC4x4 = 13,
-	--- < ASTC 5x5 5.12 BPP
+	--- ASTC 5x5 5.12 BPP
 	ASTC5x5 = 14,
-	--- < ASTC 6x6 3.56 BPP
+	--- ASTC 6x6 3.56 BPP
 	ASTC6x6 = 15,
-	--- < ASTC 8x5 3.20 BPP
+	--- ASTC 8x5 3.20 BPP
 	ASTC8x5 = 16,
-	--- < ASTC 8x6 2.67 BPP
+	--- ASTC 8x6 2.67 BPP
 	ASTC8x6 = 17,
-	--- < ASTC 8x8 2.0 BPP
+	--- ASTC 8x8 2.0 BPP
 	ASTC8x8 = 18,
-	--- < ASTC 10x5 2.56 BPP
+	--- ASTC 10x5 2.56 BPP
 	ASTC10x5 = 19,
 	--- 32-bit texture: RGBA8888
 	RGBA8 = 20,

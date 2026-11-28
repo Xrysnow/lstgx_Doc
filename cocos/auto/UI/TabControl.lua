@@ -54,8 +54,7 @@ end
 
 ---
 --- ignore the textures' size in header, scale them with _headerWidth and _headerHeight
---- ignore is `false`, use the texture's size, do not scale them
----@param ignore boolean @(bool) is `true`, the header's texture scale with _headerWidth and _headerHeight
+---@param ignore boolean @(bool) is `true`, the header's texture scale with _headerWidth and _headerHeight ignore is `false`, use the texture's size, do not scale them
 ---@return self @(void)
 function TabControl:ignoreHeadersTextureSize(ignore)
 end
@@ -133,8 +132,7 @@ end
 
 ---
 --- Add a callback function which would be called when selected tab changed
---- *@param callback A std::function with type @see `ccTabControlCallback`
----@param callback function @(cc::ui::TabControl::ccTabControlCallback)
+---@param callback function @(cc::ui::TabControl::ccTabControlCallback) A std::function with type @see `ccTabControlCallback`
 ---@return self @(void)
 function TabControl:setTabChangedEventListener(callback)
 end

@@ -12,11 +12,9 @@ end
 
 ---
 --- *Create a HBox with a certain size.
---- *@param size The content size of the layout.
---- *@return A HBox instance pointer.
 --- (static)
----@param size vec2_table @(cc::Vec2)
----@return ccui.HBox @(cc::IntrusivePtr<cc::ui::HBox>)
+---@param size vec2_table @(cc::Vec2) The content size of the layout.
+---@return ccui.HBox @(cc::IntrusivePtr<cc::ui::HBox>) A HBox instance pointer.
 function HBox:create(size)
 end
 

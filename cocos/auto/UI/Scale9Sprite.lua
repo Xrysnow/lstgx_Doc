@@ -138,10 +138,8 @@ end
 --- to resize the sprite will all it's 9-slice goodness interact.
 --- It respects the anchorPoint too.
 ---
---- is the whole image. If the shape is the whole texture, set this to the
---- texture's full rect.
 ---@param file string @(std::string_view) The name of the texture file.
----@param rect rect_table @(cc::Rect) The rectangle that describes the sub-part of the texture that
+---@param rect rect_table @(cc::Rect) The rectangle that describes the sub-part of the texture that is the whole image. If the shape is the whole texture, set this to the texture's full rect.
 ---@param capInsets rect_table @(cc::Rect) The values to use for the cap insets.
 ---@return boolean @(bool) True if initialize success, false otherwise.
 function Scale9Sprite:initWithFile(file, rect, capInsets)

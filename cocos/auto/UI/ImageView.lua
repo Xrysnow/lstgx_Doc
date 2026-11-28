@@ -35,8 +35,7 @@ end
 
 ---
 --- Query whether button is using scale9 renderer or not.
---- *@return whether button use scale9 renderer or not.
----@return boolean @(bool)
+---@return boolean @(bool) whether button use scale9 renderer or not.
 function ImageView:isScale9Enabled()
 end
 
@@ -60,8 +59,7 @@ end
 ---
 --- Sets the source blending function.
 ---
---- {BlendFactor::ONE, BlendFactor::ONE}, {BlendFactor::SRC_ALPHA, BlendFactor::ONE_MINUS_SRC_ALPHA}.
----@param blendFunc cc.BlendFunc @(cc::BlendFunc) A structure with source and destination factor to specify pixel arithmetic. e.g.
+---@param blendFunc cc.BlendFunc @(cc::BlendFunc) A structure with source and destination factor to specify pixel arithmetic. e.g. {BlendFactor::ONE, BlendFactor::ONE}, {BlendFactor::SRC_ALPHA, BlendFactor::ONE_MINUS_SRC_ALPHA}.
 ---@return self @(void)
 function ImageView:setBlendFunc(blendFunc)
 end

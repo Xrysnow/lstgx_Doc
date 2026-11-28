@@ -23,10 +23,9 @@ end
 --- If back is true then the effect is reversed to appear as if the incoming
 --- scene is being turned from left over the outgoing scene.
 ---
---- from left over the outgoing scene.
 ---@param t number @(float) Duration time, in seconds.
 ---@param scene cc.Scene @(cc::Scene*) A given scene.
----@param backwards boolean @(bool) If back is true then the effect is reversed to appear as if the incoming scene is being turned
+---@param backwards boolean @(bool) If back is true then the effect is reversed to appear as if the incoming scene is being turned from left over the outgoing scene.
 ---@return boolean @(bool) True if initialize success.
 function TransitionPageTurn:initWithDuration(t, scene, backwards)
 end
@@ -36,11 +35,10 @@ end
 --- If back is true then the effect is reversed to appear as if the incoming
 --- scene is being turned from left over the outgoing scene.
 ---
---- from left over the outgoing scene.
 --- (static)
 ---@param t number @(float) Duration time, in seconds.
 ---@param scene cc.Scene @(cc::Scene*) A given scene.
----@param backwards boolean @(bool) If back is true then the effect is reversed to appear as if the incoming scene is being turned
+---@param backwards boolean @(bool) If back is true then the effect is reversed to appear as if the incoming scene is being turned from left over the outgoing scene.
 ---@return cc.TransitionPageTurn @(cc::IntrusivePtr<cc::TransitionPageTurn>) An owned TransitionPageTurn object.
 function TransitionPageTurn:create(t, scene, backwards)
 end

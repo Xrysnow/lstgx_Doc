@@ -335,10 +335,9 @@ end
 
 ---
 --- Set front and back stencil test actions.
---- when the stencil test passes and either there is no depth buffer or depth testing is not enabled.
 ---@param stencilFailureOp ccb.StencilOperation @(cc::backend::StencilOperation) Specifies the action to take when the stencil test fails.
 ---@param depthFailureOp ccb.StencilOperation @(cc::backend::StencilOperation) Specifies the stencil action when the stencil test passes, but the depth test fails.
----@param stencilDepthPassOp ccb.StencilOperation @(cc::backend::StencilOperation) Specifies the stencil action when both the stencil test and the depth test pass, or
+---@param stencilDepthPassOp ccb.StencilOperation @(cc::backend::StencilOperation) Specifies the stencil action when both the stencil test and the depth test pass, or when the stencil test passes and either there is no depth buffer or depth testing is not enabled.
 ---@return self @(void)
 function Renderer:setStencilOperation(stencilFailureOp, depthFailureOp, stencilDepthPassOp)
 end

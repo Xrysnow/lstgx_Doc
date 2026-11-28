@@ -6,23 +6,20 @@ ccui.LayoutParameter = LayoutParameter
 
 ---
 --- Create a copy of original LayoutParameter.
---- *@return A LayoutParameter pointer.
----@return ccui.LayoutParameter @(cc::IntrusivePtr<cc::ui::LayoutParameter>)
+---@return ccui.LayoutParameter @(cc::IntrusivePtr<cc::ui::LayoutParameter>) A LayoutParameter pointer.
 function LayoutParameter:clone()
 end
 
 ---
 --- Copy all the member field from argument LayoutParameter to self.
---- *@param model A LayoutParameter instance.
----@param model cc.ui.LayoutParameter @(cc::ui::LayoutParameter*)
+---@param model cc.ui.LayoutParameter @(cc::ui::LayoutParameter*) A LayoutParameter instance.
 ---@return self @(void)
 function LayoutParameter:copyProperties(model)
 end
 
 ---
 --- Create a cloned instance of LayoutParameter.
---- *@return A LayoutParameter pointer.
----@return ccui.LayoutParameter @(cc::IntrusivePtr<cc::ui::LayoutParameter>)
+---@return ccui.LayoutParameter @(cc::IntrusivePtr<cc::ui::LayoutParameter>) A LayoutParameter pointer.
 function LayoutParameter:createCloneInstance()
 end
 

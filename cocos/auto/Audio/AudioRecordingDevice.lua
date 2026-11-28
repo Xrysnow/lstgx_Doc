@@ -73,8 +73,7 @@ end
 --- @note A ring buffer is used internally to store recorded data before AudioRecordingDevice:getData or
 --- AudioRecordingDevice:stop are called; the former clears the buffer. If the buffer completely fills up
 --- before getData or stop are called, the oldest data that doesn't fit into the buffer will be lost.
---- AudioRecordingDevice:getData clears the internal buffer when called.
----@param samples number @(int) The maximum number of samples to store in an internal ring buffer when recording.
+---@param samples number @(int) The maximum number of samples to store in an internal ring buffer when recording. AudioRecordingDevice:getData clears the internal buffer when called.
 ---@param sampleRate number @(int) The number of samples per second to store when recording.
 ---@param bitDepth number @(int) The number of bits per sample (8 or 16).
 ---@param channels number @(int) Whether to record in mono or stereo. Most microphones don't support more than 1 channel.

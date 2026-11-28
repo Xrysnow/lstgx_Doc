@@ -15,8 +15,7 @@ end
 
 ---
 --- Set a callback to touch event listener.
---- *@param callback  The callback in `ccWidgetTouchCallback`.
----@param callback function @(cc::ui::Widget::ccWidgetTouchCallback)
+---@param callback function @(cc::ui::Widget::ccWidgetTouchCallback) The callback in `ccWidgetTouchCallback`.
 ---@return self @(void)
 function Widget:addTouchEventListener(callback)
 end
@@ -29,10 +28,8 @@ end
 
 ---
 --- Dispatch a EventFocus through a EventDispatcher
---- *@param widgetLoseFocus  The widget which lose its focus
---- *@param widgetGetFocus he widget which get its focus
----@param widgetLoseFocus cc.ui.Widget @(cc::ui::Widget*)
----@param widgetGetFocus cc.ui.Widget @(cc::ui::Widget*)
+---@param widgetLoseFocus cc.ui.Widget @(cc::ui::Widget*) The widget which lose its focus
+---@param widgetGetFocus cc.ui.Widget @(cc::ui::Widget*) he widget which get its focus
 ---@return self @(void)
 function Widget:dispatchFocusEvent(widgetLoseFocus, widgetGetFocus)
 end
@@ -40,19 +37,15 @@ end
 ---
 --- When a widget is in a layout, you could call this method to get the next focused widget within a specified
 --- *direction. If the widget is not in a layout, it will return itself
---- *@param direction the direction to look for the next focused widget in a layout
---- *@param current  the current focused widget
---- *@return the next focused widget in a layout
----@param direction ccui.Widget.FocusDirection @(cc::ui::Widget::FocusDirection)
----@param current cc.ui.Widget @(cc::ui::Widget*)
----@return cc.ui.Widget @(cc::ui::Widget*)
+---@param direction ccui.Widget.FocusDirection @(cc::ui::Widget::FocusDirection) the direction to look for the next focused widget in a layout
+---@param current cc.ui.Widget @(cc::ui::Widget*) the current focused widget
+---@return cc.ui.Widget @(cc::ui::Widget*) the next focused widget in a layout
 function Widget:findNextFocusedWidget(direction, current)
 end
 
 ---
 --- Get the action tag.
---- *@return Action tag.
----@return number @(int)
+---@return number @(int) Action tag.
 function Widget:getActionTag()
 end
 
@@ -64,8 +57,7 @@ end
 
 ---
 --- Get the user defined widget size.
---- *@return User defined size.
----@return vec2_table @(const cc::Vec2&)
+---@return vec2_table @(const cc::Vec2&) User defined size.
 function Widget:getCustomSize()
 end
 
@@ -160,8 +152,7 @@ end
 
 ---
 --- Get the virtual renderer's size
---- *@return Widget virtual renderer size.
----@return vec2_table @(cc::Vec2)
+---@return vec2_table @(cc::Vec2) Widget virtual renderer size.
 function Widget:getVirtualRendererSize()
 end
 
@@ -228,15 +219,13 @@ end
 
 ---
 --- Query widget's focus enable state.
---- *@return true represent the widget could accept focus, false represent the widget couldn't accept focus
----@return boolean @(bool)
+---@return boolean @(bool) true represent the widget could accept focus, false represent the widget couldn't accept focus
 function Widget:isFocusEnabled()
 end
 
 ---
 --- Query whether widget is focused or not.
---- *@return  whether the widget is focused or not
----@return boolean @(bool)
+---@return boolean @(bool) whether the widget is focused or not
 function Widget:isFocused()
 end
 
@@ -256,8 +245,7 @@ end
 
 ---
 --- Query whether layout component is enabled or not.
---- *@return true represent the widget use Layout Component, false represent the widget couldn't use Layout Component.
----@return boolean @(bool)
+---@return boolean @(bool) true represent the widget use Layout Component, false represent the widget couldn't use Layout Component.
 function Widget:isLayoutComponentEnabled()
 end
 
@@ -284,17 +272,14 @@ end
 
 ---
 --- Query whether unify size enable state.
---- *@return true represent the widget use Unify size, false represent the widget couldn't use Unify size
----@return boolean @(bool)
+---@return boolean @(bool) true represent the widget use Unify size, false represent the widget couldn't use Unify size
 function Widget:isUnifySizeEnabled()
 end
 
 ---
 --- This method is called when a focus change event happens
---- *@param widgetLostFocus  The widget which lose its focus
---- *@param widgetGetFocus  The widget which get its focus
----@param widgetLostFocus cc.ui.Widget @(cc::ui::Widget*)
----@param widgetGetFocus cc.ui.Widget @(cc::ui::Widget*)
+---@param widgetLostFocus cc.ui.Widget @(cc::ui::Widget*) The widget which lose its focus
+---@param widgetGetFocus cc.ui.Widget @(cc::ui::Widget*) The widget which get its focus
 ---@return self @(void)
 function Widget:onFocusChange(widgetLostFocus, widgetGetFocus)
 end
@@ -316,8 +301,7 @@ end
 
 ---
 --- Set the tag of action.
---- *@param tag  A integer tag value.
----@param tag number @(int)
+---@param tag number @(int) A integer tag value.
 ---@return self @(void)
 function Widget:setActionTag(tag)
 end
@@ -337,8 +321,7 @@ end
 ---
 --- @see BrightStyle
 ---
---- is in highlight state.
----@param style ccui.Widget.BrightStyle @(cc::ui::Widget::BrightStyle) BrightStyle::NORMAL means the widget is in normal state, BrightStyle::HIGHLIGHT means the widget
+---@param style ccui.Widget.BrightStyle @(cc::ui::Widget::BrightStyle) BrightStyle::NORMAL means the widget is in normal state, BrightStyle::HIGHLIGHT means the widget is in highlight state.
 ---@return self @(void)
 function Widget:setBrightStyle(style)
 end
@@ -375,16 +358,14 @@ end
 
 ---
 --- Allow widget to accept focus.
---- *@param enable pass truefalse to enabledisable the focus ability of a widget
----@param enable boolean @(bool)
+---@param enable boolean @(bool) pass truefalse to enabledisable the focus ability of a widget
 ---@return self @(void)
 function Widget:setFocusEnabled(enable)
 end
 
 ---
 --- Toggle widget focus status.
---- *@param focus  pass true to let the widget get focus or pass false to let the widget lose focus
----@param focus boolean @(bool)
+---@param focus boolean @(bool) pass true to let the widget get focus or pass false to let the widget lose focus
 ---@return self @(void)
 function Widget:setFocused(focus)
 end
@@ -401,8 +382,7 @@ end
 
 ---
 --- Toggle layout component enable.
---- *@param enable Layout Component of a widget
----@param enable boolean @(bool)
+---@param enable boolean @(bool) Layout Component of a widget
 ---@return self @(void)
 function Widget:setLayoutComponentEnabled(enable)
 end
@@ -481,8 +461,7 @@ end
 
 ---
 --- *Toggle use unify size.
---- *@param enable True to use unify size, false otherwise.
----@param enable boolean @(bool)
+---@param enable boolean @(bool) True to use unify size, false otherwise.
 ---@return self @(void)
 function Widget:setUnifySizeEnabled(enable)
 end

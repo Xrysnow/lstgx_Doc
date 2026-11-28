@@ -179,15 +179,9 @@ end
 
 ---
 --- Set the design resolution size.
---- [1] EXACT_FIT Fill screen by stretch-to-fit: if the design resolution ratio of width to
---- height is different from the screen resolution ratio, your game view will be stretched. [2] NO_BORDER Full screen
---- without black border: if the design resolution ratio of width to height is different from the screen resolution
---- ratio, two areas of your game view will be cut. [3] SHOW_ALL  Full screen with black border: if the design
---- resolution ratio of width to height is different from the screen resolution ratio, two black borders will be
---- shown.
 ---@param width number @(float) Design resolution width.
 ---@param height number @(float) Design resolution height.
----@param resolutionPolicy ResolutionPolicy @(ResolutionPolicy) The resolution policy desired, you may choose:
+---@param resolutionPolicy ResolutionPolicy @(ResolutionPolicy) The resolution policy desired, you may choose: [1] EXACT_FIT Fill screen by stretch-to-fit: if the design resolution ratio of width to height is different from the screen resolution ratio, your game view will be stretched. [2] NO_BORDER Full screen without black border: if the design resolution ratio of width to height is different from the screen resolution ratio, two areas of your game view will be cut. [3] SHOW_ALL Full screen with black border: if the design resolution ratio of width to height is different from the screen resolution ratio, two black borders will be shown.
 ---@return self @(void)
 function GLView:setDesignResolutionSize(width, height, resolutionPolicy)
 end

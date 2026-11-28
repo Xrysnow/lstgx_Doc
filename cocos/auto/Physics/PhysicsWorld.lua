@@ -179,8 +179,7 @@ end
 --- Set the debug draw mask of this physics world.
 ---
 --- This physics world will draw shapes and joints by DrawNode according to mask.
---- DEBUGDRAW_ALL, default is DEBUGDRAW_NONE
----@param mask number @(int) Mask has four value:DEBUGDRAW_NONE, DEBUGDRAW_SHAPE, DEBUGDRAW_JOINT, DEBUGDRAW_CONTACT and
+---@param mask number @(int) Mask has four value:DEBUGDRAW_NONE, DEBUGDRAW_SHAPE, DEBUGDRAW_JOINT, DEBUGDRAW_CONTACT and DEBUGDRAW_ALL, default is DEBUGDRAW_NONE
 ---@return self @(void)
 function PhysicsWorld:setDebugDrawMask(mask)
 end

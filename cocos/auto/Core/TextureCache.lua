@@ -15,9 +15,8 @@ end
 --- Returns a Texture2D object given an Image.
 --- If the image was not previously loaded, it will create a new Texture2D object and it will return it.
 --- Otherwise it will return a reference of a previously loaded image.
---- If "key" is nil, then a new texture will be created each time.
 ---@param image cc.Image @(cc::Image*)
----@param key string @(std::string_view) The "key" parameter will be used as the "key" for the cache.
+---@param key string @(std::string_view) The "key" parameter will be used as the "key" for the cache. If "key" is nil, then a new texture will be created each time.
 ---@return cc.Texture2D @(cc::Texture2D*)
 function TextureCache:addImage(image, key)
 end

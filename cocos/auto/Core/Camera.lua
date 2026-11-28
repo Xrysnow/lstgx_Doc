@@ -255,10 +255,9 @@ end
 ---
 --- Creates an orthographic camera.
 ---
---- projection).
 --- (static)
 ---@param zoomX number @(float) The zoom factor along the X-axis of the orthographic projection (the width of the ortho projection).
----@param zoomY number @(float) The zoom factor along the Y-axis of the orthographic projection (the height of the ortho
+---@param zoomY number @(float) The zoom factor along the Y-axis of the orthographic projection (the height of the ortho projection).
 ---@param nearPlane number @(float) The near plane distance.
 ---@param farPlane number @(float) The far plane distance.
 ---@return cc.Camera @(cc::IntrusivePtr<cc::Camera>)
@@ -268,10 +267,9 @@ end
 ---
 --- Creates a perspective camera.
 ---
---- the viewport).
 --- (static)
 ---@param fieldOfView number @(float) The field of view for the perspective camera (normally in the range of 40-60 degrees).
----@param aspectRatio number @(float) The aspect ratio of the camera (normally the width of the viewport divided by the height of
+---@param aspectRatio number @(float) The aspect ratio of the camera (normally the width of the viewport divided by the height of the viewport).
 ---@param nearPlane number @(float) The near plane distance.
 ---@param farPlane number @(float) The far plane distance.
 ---@return cc.Camera @(cc::IntrusivePtr<cc::Camera>)

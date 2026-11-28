@@ -95,8 +95,7 @@ end
 ---
 --- Causes the video player to keep aspect ratio or no when displaying the video.
 ---
---- both dimensions fit the visible bounds of the view exactly.
----@param enable boolean @(bool) Specify true to keep aspect ratio or false to scale the video until
+---@param enable boolean @(bool) Specify true to keep aspect ratio or false to scale the video until both dimensions fit the visible bounds of the view exactly.
 ---@return self @(void) original Lua self
 function VideoPlayer:setKeepAspectRatioEnabled(enable)
 end

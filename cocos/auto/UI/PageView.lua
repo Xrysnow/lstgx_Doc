@@ -260,9 +260,8 @@ end
 
 ---
 --- Create an empty PageView.
---- *@return A PageView instance.
 --- (static)
----@return ccui.PageView @(cc::IntrusivePtr<cc::ui::PageView>)
+---@return ccui.PageView @(cc::IntrusivePtr<cc::ui::PageView>) A PageView instance.
 function PageView:create()
 end
 

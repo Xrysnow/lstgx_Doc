@@ -179,11 +179,6 @@ end
 
 --- Search the children of the receiving node to perform processing for nodes which share a name.
 ---
---- Search syntax options:
---- ``: Can only be placed at the begin of the search string. This indicates that it will search recursively.
---- `..`: The search should move up to the node's parent. Can only be placed at the end of string.
---- `` : When placed anywhere but the start of the search string, this indicates that the search should move to the
---- node's children.
 ---
 --- @code
 --- enumerateChildren("MyName", ...): This searches the children recursively and matches any node with the name
@@ -196,12 +191,10 @@ end
 ---
 --- @warning Only support alpha or number for name, and not support unicode.
 ---
---- following arguments: `node` A node that matches the name And returns a boolean result. Your callback can return
---- `true` to terminate the enumeration.
 ---
 --- @since v3.2
----@param name string @(std::string_view) The name to search for, supports c++11 regular expression.
----@param callback function @(std::function<bool(cc::Node*)>) A callback function to execute on nodes that match the `name` parameter. The function takes the Required callback; nil is rejected.
+---@param name string @(std::string_view) The name to search for, supports c++11 regular expression. Search syntax options: ``: Can only be placed at the begin of the search string. This indicates that it will search recursively. `..`: The search should move up to the node's parent. Can only be placed at the end of string. `` : When placed anywhere but the start of the search string, this indicates that the search should move to the node's children.
+---@param callback function @(std::function<bool(cc::Node*)>) A callback function to execute on nodes that match the `name` parameter. The function takes the following arguments: `node` A node that matches the name And returns a boolean result. Your callback can return `true` to terminate the enumeration. Required callback; nil is rejected.
 ---@return self @(void)
 function Node:enumerateChildren(name, callback)
 end
@@ -448,9 +441,8 @@ end
 --- If you are running 7 Sequences of 2 actions, it will return 7.
 ---
 ---
---- ones that are schedule to run with specific tag.
 ---@param tag number @(int) The tag that will be searched.
----@return number @(ssize_t) The number of actions that are running plus the
+---@return number @(ssize_t) The number of actions that are running plus the ones that are schedule to run with specific tag.
 function Node:getNumberOfRunningActionsByTag(tag)
 end
 
@@ -481,8 +473,7 @@ end
 ---
 --- @see `setParent(Node*)`
 ---
---- @returns A pointer to the parent node.
----@return cc.Node @(cc::Node*)
+---@return cc.Node @(cc::Node*) A pointer to the parent node.
 function Node:getParent()
 end
 

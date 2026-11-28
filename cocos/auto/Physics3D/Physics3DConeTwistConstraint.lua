@@ -83,51 +83,39 @@ end
 
 ---
 --- set limits
---- the limit is gradually enforced until the "hard" (1.0) limit is reached.
---- (angular, not angular velocity) limit violation.
---- velocities which violate the angular limits.
 ---@param swingSpan1 number @(float) swing span1
 ---@param swingSpan2 number @(float) swing span2
 ---@param twistSpan number @(float) twist span
----@param softness number @(float) 0->1, recommend ~0.8->1. Describes % of limits where movement is free. Beyond this softness %,
----@param biasFactor number @(float) 0->1?, recommend 0.3 +-0.3 or so. Strength with which constraint resists zeroth order
----@param relaxationFactor number @(float) 0->1, recommend to stay near 1. the lower the value, the less the constraint will fight
+---@param softness number @(float) 0->1, recommend ~0.8->1. Describes % of limits where movement is free. Beyond this softness %, the limit is gradually enforced until the "hard" (1.0) limit is reached.
+---@param biasFactor number @(float) 0->1?, recommend 0.3 +-0.3 or so. Strength with which constraint resists zeroth order (angular, not angular velocity) limit violation.
+---@param relaxationFactor number @(float) 0->1, recommend to stay near 1. the lower the value, the less the constraint will fight velocities which violate the angular limits.
 ---@return self @(void)
 function Physics3DConeTwistConstraint:setLimit(swingSpan1, swingSpan2, twistSpan, softness, biasFactor, relaxationFactor)
 end
 
 ---
 --- set limits
---- the limit is gradually enforced until the "hard" (1.0) limit is reached.
---- (angular, not angular velocity) limit violation.
---- velocities which violate the angular limits.
 ---@param swingSpan1 number @(float) swing span1
 ---@param swingSpan2 number @(float) swing span2
 ---@param twistSpan number @(float) twist span
----@param softness number @(float) 0->1, recommend ~0.8->1. Describes % of limits where movement is free. Beyond this softness %,
----@param biasFactor number @(float) 0->1?, recommend 0.3 +-0.3 or so. Strength with which constraint resists zeroth order
+---@param softness number @(float) 0->1, recommend ~0.8->1. Describes % of limits where movement is free. Beyond this softness %, the limit is gradually enforced until the "hard" (1.0) limit is reached.
+---@param biasFactor number @(float) 0->1?, recommend 0.3 +-0.3 or so. Strength with which constraint resists zeroth order (angular, not angular velocity) limit violation.
 ---@return self @(void)
 function Physics3DConeTwistConstraint:setLimit(swingSpan1, swingSpan2, twistSpan, softness, biasFactor)
 end
 
 ---
 --- set limits
---- the limit is gradually enforced until the "hard" (1.0) limit is reached.
---- (angular, not angular velocity) limit violation.
---- velocities which violate the angular limits.
 ---@param swingSpan1 number @(float) swing span1
 ---@param swingSpan2 number @(float) swing span2
 ---@param twistSpan number @(float) twist span
----@param softness number @(float) 0->1, recommend ~0.8->1. Describes % of limits where movement is free. Beyond this softness %,
+---@param softness number @(float) 0->1, recommend ~0.8->1. Describes % of limits where movement is free. Beyond this softness %, the limit is gradually enforced until the "hard" (1.0) limit is reached.
 ---@return self @(void)
 function Physics3DConeTwistConstraint:setLimit(swingSpan1, swingSpan2, twistSpan, softness)
 end
 
 ---
 --- set limits
---- the limit is gradually enforced until the "hard" (1.0) limit is reached.
---- (angular, not angular velocity) limit violation.
---- velocities which violate the angular limits.
 ---@param swingSpan1 number @(float) swing span1
 ---@param swingSpan2 number @(float) swing span2
 ---@param twistSpan number @(float) twist span

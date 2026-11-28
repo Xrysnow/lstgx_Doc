@@ -82,8 +82,7 @@ end
 
 ---
 --- Query whether CheckBox is selected or not.
---- *@return true means "selected", false otherwise.
----@return boolean @(bool)
+---@return boolean @(bool) true means "selected", false otherwise.
 function AbstractCheckButton:isSelected()
 end
 
@@ -202,8 +201,7 @@ end
 ---
 --- Change CheckBox state.
 --- Set to true will cause the CheckBox's state to "selected", false otherwise.
---- *@param selected Set to true will change CheckBox to selected state, false otherwise.
----@param selected boolean @(bool)
+---@param selected boolean @(bool) Set to true will change CheckBox to selected state, false otherwise.
 ---@return self @(void)
 function AbstractCheckButton:setSelected(selected)
 end

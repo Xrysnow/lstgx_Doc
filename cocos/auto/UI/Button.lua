@@ -7,22 +7,19 @@ ccui.Button = Button
 
 ---
 --- Return the capInsets of disabled state scale9sprite.
---- *@return The disabled scale9 renderer capInsets.
----@return rect_table @(const cc::Rect&)
+---@return rect_table @(const cc::Rect&) The disabled scale9 renderer capInsets.
 function Button:getCapInsetsDisabledRenderer()
 end
 
 ---
 --- Return the capInsets of normal state scale9sprite.
---- *@return The normal scale9 renderer capInsets.
----@return rect_table @(const cc::Rect&)
+---@return rect_table @(const cc::Rect&) The normal scale9 renderer capInsets.
 function Button:getCapInsetsNormalRenderer()
 end
 
 ---
 --- Return the capInsets of pressed state scale9sprite.
---- *@return The pressed scale9 renderer capInsets.
----@return rect_table @(const cc::Rect&)
+---@return rect_table @(const cc::Rect&) The pressed scale9 renderer capInsets.
 function Button:getCapInsetsPressedRenderer()
 end
 
@@ -65,22 +62,19 @@ end
 
 ---
 --- Query the button title color.
---- *@return Color3B of button title.
----@return color3b_table @(cc::Color3B)
+---@return color3b_table @(cc::Color3B) Color3B of button title.
 function Button:getTitleColor()
 end
 
 ---
 --- Query the font name of button's title
---- *@return font name in std::string
----@return string @(std::string_view)
+---@return string @(std::string_view) font name in std::string
 function Button:getTitleFontName()
 end
 
 ---
 --- Query the font size of button title
---- *@return font size in float.
----@return number @(float)
+---@return number @(float) font size in float.
 function Button:getTitleFontSize()
 end
 
@@ -98,8 +92,7 @@ end
 
 ---
 --- Query the button title content.
---- *@return Get the button's title content.
----@return string @(std::string_view)
+---@return string @(std::string_view) Get the button's title content.
 function Button:getTitleText()
 end
 
@@ -138,8 +131,7 @@ end
 
 ---
 --- Query whether button is using scale9 renderer or not.
---- *@return whether button use scale9 renderer or not.
----@return boolean @(bool)
+---@return boolean @(bool) whether button use scale9 renderer or not.
 function Button:isScale9Enabled()
 end
 
@@ -304,24 +296,21 @@ end
 
 ---
 --- Change the color of button's title.
---- *@param color The title color in Color3B.
----@param color color3b_table @(cc::Color3B)
+---@param color color3b_table @(cc::Color3B) The title color in Color3B.
 ---@return self @(void)
 function Button:setTitleColor(color)
 end
 
 ---
 --- Change the font name of button's title
---- *@param fontName a font name string.
----@param fontName string @(std::string_view)
+---@param fontName string @(std::string_view) a font name string.
 ---@return self @(void)
 function Button:setTitleFontName(fontName)
 end
 
 ---
 --- Change the font size of button's title
---- *@param size Title font size in float.
----@param size number @(float)
+---@param size number @(float) Title font size in float.
 ---@return self @(void)
 function Button:setTitleFontSize(size)
 end
@@ -334,8 +323,7 @@ end
 
 ---
 --- Change the content of button's title.
---- *@param text The title in std::string.
----@param text string @(std::string_view)
+---@param text string @(std::string_view) The title in std::string.
 ---@return self @(void)
 function Button:setTitleText(text)
 end
@@ -388,9 +376,8 @@ end
 
 ---
 --- Create a empty Button.
---- *@return A empty Button instance.
 --- (static)
----@return ccui.Button @(cc::IntrusivePtr<cc::ui::Button>)
+---@return ccui.Button @(cc::IntrusivePtr<cc::ui::Button>) A empty Button instance.
 function Button:create()
 end
 
