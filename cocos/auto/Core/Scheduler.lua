@@ -20,7 +20,7 @@ cc.Scheduler = Scheduler
 function Scheduler:getTimeScale()
 end
 
---- Calls a function on the cocos2d thread. Useful when you need to call a cocos2d function from another thread.
+--- Calls a function on the cocos thread. Useful when you need to call a cocos function from another thread.
 --- This function is thread safe.
 --- @since v3.0
 ---@param action function @(std::function<void()>) Required callback; nil is rejected.

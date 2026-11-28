@@ -171,7 +171,7 @@ end
 
 ---@param src vec3_table @(cc::Vec3)
 ---@return vec2_table @(cc::Vec2)
-function Camera:projectGL(src)
+function Camera:projectToBottomLeft(src)
 end
 
 --- set additional matrix for the projection matrix, it multiplies mat to projection matrix when called, used by

@@ -1,4 +1,4 @@
 ---LuaJavaBridge
-luaj  = luaj or require('cocos.cocos2d.luaj')
+luaj  = luaj or require('cocos.core.luaj')
 ---LuaObjcBridge
-luaoc = luaoc or require('cocos.cocos2d.luaoc')
+luaoc = luaoc or require('cocos.core.luaoc')

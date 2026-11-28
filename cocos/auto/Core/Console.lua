@@ -1,7 +1,7 @@
 --- Console is helper class that lets the developer control the game from TCP connection.
 ---  Console will spawn a new thread that will listen to a specified TCP port.
 ---  Console has a basic token parser. Each token is associated with an std::function<void(int)>.
----  If the std::function<> needs to use the cocos2d API, it needs to call
+---  If the std::function<> needs to use the cocos API, it needs to call
 ---
 ---  ```
 ---  scheduler->performFunctionInCocosThread( ... );

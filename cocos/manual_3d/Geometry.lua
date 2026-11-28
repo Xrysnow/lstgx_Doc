@@ -20,8 +20,8 @@ cc.AABB = AABB
 --- Constructor.
 --- @lua new
 --- (constructor, default)
----@param min vec3_table @(cocos2d::Vec3)
----@param max vec3_table @(cocos2d::Vec3)
+---@param min vec3_table @(cc::Vec3)
+---@param max vec3_table @(cc::Vec3)
 ---@return cc.AABB @independent Lua-owned userdata
 function AABB:new(min, max)
 end
@@ -36,26 +36,26 @@ end
 
 ---
 --- check whether the point is in.
----@param point vec3_table @(cocos2d::Vec3)
+---@param point vec3_table @(cc::Vec3)
 ---@return boolean @(bool)
 function AABB:containPoint(point)
 end
 
 ---
 --- Gets the center point of the bounding box.
----@return vec3_table @(cocos2d::Vec3)
+---@return vec3_table @(cc::Vec3)
 function AABB:getCenter()
 end
 
 ---
 --- Gets the maximum corner of the bounding box.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function AABB:getMax()
 end
 
 ---
 --- Gets the minimum corner of the bounding box.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function AABB:getMin()
 end
 
@@ -73,15 +73,15 @@ end
 
 ---
 --- Sets this bounding box to the specified values.
----@param min vec3_table @(cocos2d::Vec3)
----@param max vec3_table @(cocos2d::Vec3)
+---@param min vec3_table @(cc::Vec3)
+---@param max vec3_table @(cc::Vec3)
 ---@return cc.AABB @self
 function AABB:set(min, max)
 end
 
 ---
 --- Transforms the bounding box by the given transformation matrix.
----@param mat mat4_table @(cocos2d::Mat4)
+---@param mat mat4_table @(cc::Mat4)
 ---@return cc.AABB @self
 function AABB:transform(mat)
 end
@@ -97,7 +97,7 @@ local OBB = {}
 cc.OBB = OBB
 
 --- (constructor, default)
----@param aabb cc.AABB @(cocos2d::AABB)
+---@param aabb cc.AABB @(cc::AABB)
 ---@return cc.OBB @independent Lua-owned userdata
 function OBB:new(aabb)
 end
@@ -107,42 +107,42 @@ end
 function OBB:new()
 end
 
----@param point vec3_table @(cocos2d::Vec3)
+---@param point vec3_table @(cc::Vec3)
 ---@return boolean @(bool)
 function OBB:containPoint(point)
 end
 
 ---
 --- Gets the center of the bounding box.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function OBB:getCenter()
 end
 
 ---
 --- Gets the half-lengths along the bounding box's axes.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function OBB:getExtents()
 end
 
 ---
 --- Gets the x axis of the bounding box.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function OBB:getXAxis()
 end
 
 ---
 --- Gets the y axis of the bounding box.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function OBB:getYAxis()
 end
 
 ---
 --- Gets the z axis of the bounding box.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function OBB:getZAxis()
 end
 
----@param box cc.OBB @(cocos2d::OBB)
+---@param box cc.OBB @(cc::OBB)
 ---@return boolean @(bool)
 function OBB:intersects(box)
 end
@@ -151,18 +151,18 @@ end
 function OBB:reset()
 end
 
----@param center vec3_table @(cocos2d::Vec3)
----@param _xAxis vec3_table @(cocos2d::Vec3)
----@param _yAxis vec3_table @(cocos2d::Vec3)
----@param _zAxis vec3_table @(cocos2d::Vec3)
----@param _extents vec3_table @(cocos2d::Vec3)
+---@param center vec3_table @(cc::Vec3)
+---@param _xAxis vec3_table @(cc::Vec3)
+---@param _yAxis vec3_table @(cc::Vec3)
+---@param _zAxis vec3_table @(cc::Vec3)
+---@param _extents vec3_table @(cc::Vec3)
 ---@return cc.OBB @self
 function OBB:set(center, _xAxis, _yAxis, _zAxis, _extents)
 end
 
 ---
 --- Transforms the obb by the given transformation matrix.
----@param mat mat4_table @(cocos2d::Mat4)
+---@param mat mat4_table @(cc::Mat4)
 ---@return cc.OBB @self
 function OBB:transform(mat)
 end
@@ -181,8 +181,8 @@ cc.Ray = Ray
 ---
 --- @lua new
 --- (constructor, default)
----@param origin vec3_table @(cocos2d::Vec3) The ray's origin.
----@param direction vec3_table @(cocos2d::Vec3) The ray's direction.
+---@param origin vec3_table @(cc::Vec3) The ray's origin.
+---@param direction vec3_table @(cc::Vec3) The ray's direction.
 ---@return cc.Ray @independent Lua-owned userdata
 function Ray:new(origin, direction)
 end
@@ -197,20 +197,20 @@ function Ray:new()
 end
 
 --- Gets the normalized ray direction.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function Ray:getDirection()
 end
 
 --- Gets the ray origin position.
----@return vec3_table @(const cocos2d::Vec3&)
+---@return vec3_table @(const cc::Vec3&)
 function Ray:getOrigin()
 end
 
 ---
 --- Sets this ray to the specified values.
 ---
----@param origin vec3_table @(cocos2d::Vec3) The ray's origin.
----@param direction vec3_table @(cocos2d::Vec3) The ray's direction.
+---@param origin vec3_table @(cc::Vec3) The ray's origin.
+---@param direction vec3_table @(cc::Vec3) The ray's direction.
 ---@return cc.Ray @self
 function Ray:set(origin, direction)
 end
@@ -218,7 +218,7 @@ end
 ---
 --- Transforms this ray by the given transformation matrix.
 ---
----@param matrix mat4_table @(cocos2d::Mat4) The transformation matrix to transform by.
+---@param matrix mat4_table @(cc::Mat4) The transformation matrix to transform by.
 ---@return cc.Ray @self
 function Ray:transform(matrix)
 end

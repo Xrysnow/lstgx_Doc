@@ -3,8 +3,8 @@
 ---  and when to execute the Scenes.
 ---
 ---  The Director is also responsible for:
----  - initializing the OpenGL context
----  - setting the OpenGL buffer depth (default one is 0-bit)
+---  - initializing the render device
+---  - setting the render buffer depth (default one is 0-bit)
 ---  - setting the projection (default one is 3D)
 ---
 ---  Since the Director is a singleton, the standard way to use it is by calling:
@@ -14,15 +14,15 @@ local Director = {}
 cc.Director = Director
 
 ---
---- Converts a screen coordinate to an OpenGL coordinate.
+--- Converts a screen point to a point on the world-space z = 0 plane.
 --- Useful to convert (multi) touch coordinates to the current layout (portrait or landscape).
 ---@param point vec2_table @(cc::Vec2)
 ---@return vec2_table @(cc::Vec2)
-function Director:convertToGL(point)
+function Director:convertToWorldSpace(point)
 end
 
 ---
---- Converts an OpenGL coordinate to a screen coordinate.
+--- Converts a world-space point to a screen point.
 --- Useful to convert node points to window points for calls such as glScissor.
 ---@param point vec2_table @(cc::Vec2)
 ---@return vec2_table @(cc::Vec2)
@@ -52,10 +52,10 @@ function Director:getAnimationInterval()
 end
 
 ---
---- returns the cocos2d thread id.
---- Useful to know if certain code is already running on the cocos2d thread
+--- returns the cocos thread id.
+--- Useful to know if certain code is already running on the cocos thread
 ---@return std.__thread_id @(const std::thread::id&)
-function Director:getAxmolThreadId()
+function Director:getCocosThreadId()
 end
 
 --- Returns the Console associated with this director.
@@ -103,9 +103,9 @@ function Director:getNotificationNode()
 end
 
 ---
---- Get the GLView.
----@return cc.GLView @(cc::GLView*)
-function Director:getOpenGLView()
+--- Get the RenderView.
+---@return cc.RenderView @(cc::RenderView*)
+function Director:getRenderView()
 end
 
 --- Returns the Renderer associated with this director.
@@ -120,7 +120,7 @@ function Director:getRunningScene()
 end
 
 ---
---- Returns safe area rectangle of the OpenGL view in points.
+--- Returns safe area rectangle of the render view in points.
 ---@return rect_table @(cc::Rect)
 function Director:getSafeAreaRect()
 end
@@ -145,24 +145,24 @@ end
 function Director:getTotalFrames()
 end
 
---- Returns visible origin coordinate of the OpenGL view in points.
+--- Returns visible origin coordinate of the render view in points.
 ---@return vec2_table @(cc::Vec2)
 function Director:getVisibleOrigin()
 end
 
 ---
---- Returns visible size of the OpenGL view in points.
---- The value is equal to `Director::getWinSize()` if don't invoke `GLView::setDesignResolutionSize()`.
+--- Returns visible size of the render view in points.
+--- The value is equal to `Director::getWinSize()` if don't invoke `RenderView::setDesignResolutionSize()`.
 ---@return vec2_table @(cc::Vec2)
 function Director:getVisibleSize()
 end
 
---- Returns the size of the OpenGL view in points.
+--- Returns the size of the render view in points.
 ---@return vec2_table @(const cc::Vec2&)
 function Director:getWinSize()
 end
 
---- Returns the size of the OpenGL view in pixels.
+--- Returns the size of the render view in pixels.
 ---@return vec2_table @(cc::Vec2)
 function Director:getWinSizeInPixels()
 end
@@ -288,7 +288,7 @@ end
 function Director:popToSceneStackLevel(level)
 end
 
---- Removes all cocos2d cached data.
+--- Removes all cocos cached data.
 --- It will purge the TextureCache, SpriteFrameCache, LabelBMFont cache
 --- @since v0.99.3
 ---@return self @(void)
@@ -396,10 +396,10 @@ end
 function Director:setEventDispatcher(dispatcher)
 end
 
---- Sets the OpenGL default values.
+--- Sets the renderer default values.
 --- It will enable alpha blending, disable depth test.
 ---@return self @(void)
-function Director:setGLDefaultValues()
+function Director:setRenderDefaultValues()
 end
 
 ---
@@ -420,13 +420,13 @@ function Director:setNotificationNode(node)
 end
 
 ---
---- Sets the GLView.
----@param openGLView cc.GLView @(cc::GLView*)
+--- Sets the RenderView.
+---@param renderView cc.RenderView @(cc::RenderView*)
 ---@return self @(void)
-function Director:setOpenGLView(openGLView)
+function Director:setRenderView(renderView)
 end
 
---- Sets OpenGL projection.
+--- Sets the projection.
 ---@param projection cc.Director.Projection @(cc::Director::Projection)
 ---@return self @(void)
 function Director:setProjection(projection)

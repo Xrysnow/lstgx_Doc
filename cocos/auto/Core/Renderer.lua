@@ -260,7 +260,7 @@ end
 function Renderer:pushGroup(renderQueueID)
 end
 
---- Renders into the GLView all the queued `RenderCommand` objects
+--- Renders into the RenderView all the queued `RenderCommand` objects
 ---@return self @(void)
 function Renderer:render()
 end
