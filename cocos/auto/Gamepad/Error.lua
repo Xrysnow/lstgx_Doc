@@ -1,3 +1,4 @@
+--- Synchronous query or submission error. None means the operation succeeded.
 ---@class cc.gamepad.Error
 local Error = {
 	None = 0,

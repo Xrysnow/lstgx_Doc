@@ -1,3 +1,4 @@
+--- Lifetime stage of one touch contact.
 ---@class cc.gamepad.ContactPhase
 local ContactPhase = {
 	Down = 0,

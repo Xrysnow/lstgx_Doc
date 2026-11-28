@@ -1,3 +1,4 @@
+--- Cause of a published transition, including synthetic focus and resynchronization changes.
 ---@class cc.gamepad.Reason
 local Reason = {
 	Physical = 0,

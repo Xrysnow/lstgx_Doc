@@ -1,3 +1,4 @@
+--- Reason input samples or reports could not be delivered continuously.
 ---@class cc.gamepad.GapCause
 local GapCause = {
 	QueueOverflow = 0,

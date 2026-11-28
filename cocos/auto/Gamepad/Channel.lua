@@ -1,3 +1,4 @@
+--- Feedback output affected by a stop command.
 ---@class cc.gamepad.Channel
 local Channel = {
 	All = 0,

@@ -1,3 +1,4 @@
+--- Connection transport reported by the backend.
 ---@class cc.gamepad.Link
 local Link = {
 	Unknown = 0,

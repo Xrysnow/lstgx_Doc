@@ -1,3 +1,4 @@
+--- Source of an event timestamp, from host receipt to a calibrated device clock.
 ---@class cc.gamepad.TimeQuality
 local TimeQuality = {
 	ReceiveOnly = 0,

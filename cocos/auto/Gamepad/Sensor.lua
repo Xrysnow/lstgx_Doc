@@ -1,3 +1,4 @@
+--- Acceleration or angular velocity, for the whole controller or an individual grip.
 ---@class cc.gamepad.Sensor
 local Sensor = {
 	Accel = 0,

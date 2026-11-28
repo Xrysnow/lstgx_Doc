@@ -1,3 +1,4 @@
+--- Device, mapping, focus or assignment change reported in a frame.
 ---@class cc.gamepad.Change
 local Change = {
 	Connected = 0,

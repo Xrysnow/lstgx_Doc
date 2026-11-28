@@ -1,3 +1,4 @@
+--- Lifecycle of direct audio or controller waveform playback, including buffering, natural end and explicit closure.
 ---@class cc.AudioPlaybackState
 local AudioPlaybackState = {
 	Ready = 0,

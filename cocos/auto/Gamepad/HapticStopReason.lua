@@ -1,3 +1,4 @@
+--- Cause of grip waveform interruption or retirement.
 ---@class cc.gamepad.HapticStopReason
 local HapticStopReason = {
 	None = 0,

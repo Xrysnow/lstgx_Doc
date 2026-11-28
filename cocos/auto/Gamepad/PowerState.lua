@@ -1,3 +1,4 @@
+--- Power or charging state reported by the device.
 ---@class cc.gamepad.PowerState
 local PowerState = {
 	Unknown = 0,

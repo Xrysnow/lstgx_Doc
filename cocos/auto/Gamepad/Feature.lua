@@ -1,3 +1,4 @@
+--- Input or feedback capability advertised by the current route.
 ---@class cc.gamepad.Feature
 local Feature = {
 	BodyRumble = 0,

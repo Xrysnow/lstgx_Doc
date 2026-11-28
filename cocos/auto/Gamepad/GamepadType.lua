@@ -1,3 +1,4 @@
+--- Controller family reported by the primary input endpoint.
 ---@class cc.gamepad.GamepadType
 local GamepadType = {
 	Unknown = 0,

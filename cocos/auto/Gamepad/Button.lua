@@ -1,3 +1,4 @@
+--- Logical button positions shared by controller layouts. Query label() for display text.
 ---@class cc.gamepad.Button
 local Button = {
 	South = 0,

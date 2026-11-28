@@ -1,3 +1,4 @@
+--- Discriminator for the event payload.
 ---@class cc.gamepad.EventKind
 local EventKind = {
 	Device = 0,

@@ -1,3 +1,4 @@
+--- Type of the zero-based control index in a raw change.
 ---@class cc.gamepad.RawKind
 local RawKind = {
 	Button = 0,
