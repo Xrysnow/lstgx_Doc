@@ -15,6 +15,14 @@ end
 function Widget:addClickEventListener(f)
 end
 
+---@class (partial) ccui.EditBox
+local EditBox = {}
+
+---Clear the edit callback registered with registerScriptEditBoxHandler.
+---@return self
+function EditBox:unregisterScriptEditBoxHandler()
+end
+
 ---@type ccui.LayoutParameter
 local LayoutParameter = {}
 

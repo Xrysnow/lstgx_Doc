@@ -7,6 +7,7 @@
 local EditBox = {}
 ccui.EditBox = EditBox
 
+--- End native editing for this box and dismiss its keyboard where available.
 ---@return self @(void)
 function EditBox:closeKeyboard()
 end
@@ -263,6 +264,7 @@ end
 function EditBox:loadTextures(normal, pressed)
 end
 
+--- Start native editing for this box and request the on-screen keyboard where available.
 ---@return self @(void)
 function EditBox:openKeyboard()
 end
