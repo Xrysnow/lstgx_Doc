@@ -170,189 +170,6 @@
 ---@class cc.haptics.RawPlayerId @Opaque connection-scoped identity.
 ---@return cc.haptics.HapticService @Borrowed for the current Director generation.
 function cc.Director:getHaptics() end
---- Read a complete .haptic, .ahap or .he preset synchronously through the engine resource system.
---- (static)
----@param path string @(std::string_view) Nonempty resource path. A recognized extension must match the content.
----@param options? cc.haptics.ImportOptions @(cc::haptics::ImportOptions) Optional format and import policy, compatible by default.
----@return cc.haptics.HapticClip|nil clip @Compiled preset.
----@return cc.haptics.Diagnostic[]|cc.haptics.ErrorInfo diagnosticsOrError @Warnings on success or the failure.
-function cc.haptics.load(path, options) end
-
---- Compile Meta, AHAP or HE from length-delimited UTF-8 bytes. Embedded NUL bytes are invalid.
---- (static)
----@param bytes string @(std::string_view) Complete JSON document of at most 1 MiB, borrowed only during this call.
----@param options? cc.haptics.ImportOptions @(cc::haptics::ImportOptions) Optional format and import policy, compatible by default.
----@return cc.haptics.HapticClip|nil clip @Compiled preset.
----@return cc.haptics.Diagnostic[]|cc.haptics.ErrorInfo diagnosticsOrError @Warnings on success or the failure.
-function cc.haptics.parse(bytes, options) end
-
---- List current preset-capable routes.
----@return cc.haptics.TargetInfo[] @(std::vector<cc::haptics::TargetInfo>) A copy of the connection identities.
-function cc.haptics.enumerate() end
-
---- Resolve a connected gamepad.
----@param deviceId integer @(cc::input::DeviceId) Connection ID from the input frame.
----@return cc.haptics.TargetId|nil @(cc::haptics::Result<cc::haptics::TargetId>) Preset-capable Body target or a route error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.gamepad(deviceId) end
-
---- Resolve the current handset.
----@return cc.haptics.TargetId|nil @(cc::haptics::Result<cc::haptics::TargetId>) Handset target or Unsupported.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.handset() end
-
---- Read live route and ownership information.
----@param target cc.haptics.TargetId @(cc::haptics::TargetId) Connection identity issued by this service.
----@return cc.haptics.Capabilities|nil @(cc::haptics::Result<cc::haptics::Capabilities>) Snapshot or StaleTarget.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.capabilities(target) end
-
---- Apply verified waveform-mode timing to the current idle USB controller connection.
----@param target cc.haptics.TargetId @(cc::haptics::TargetId) Target with a uniquely paired four-channel audio endpoint.
----@param timing cc.haptics.PcmModeTiming @(cc::haptics::PcmModeTiming) Measured entry and exit guards, or two zeros to select ordinary rumble.
----@return boolean|nil @(cc::haptics::Status) Success, Busy for an occupied target, or a target, capability or validation error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.setPcmModeTiming(target, timing) end
-
---- Prepare a silent USB stream for up to two seconds while the Body remains idle.
---- Poll pcmPreparing and pcmPrepared in Capabilities. Playback acquires the HID mode separately.
----@param target cc.haptics.TargetId @(cc::haptics::TargetId) Idle, paired target with measured mode timing.
----@return boolean|nil @(cc::haptics::Status) Request acceptance or a target, focus, capability or occupancy error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.preparePcm(target) end
-
---- Sample the service clock.
----@return cc.haptics.HapticTime @(cc::haptics::HapticTime) Monotonic time suitable for startAt.
-function cc.haptics.now() end
-
---- Create a separately cancellable playback scope.
----@return cc.haptics.HapticScope|nil @(cc::haptics::Result<cc::haptics::HapticScope>) Move-only scope or QueueFull.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.createScope() end
-
---- Replace the current connection's complete local calibration.
----@param target cc.haptics.TargetId @(cc::haptics::TargetId) Live connection identity.
----@param profile cc.haptics.HapticCalibration @(cc::haptics::HapticCalibration) Version-one profile. Omitted fields use the documented defaults.
----@return boolean|nil @(cc::haptics::Status) Success or a validation or target error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.setCalibration(target, profile) end
-
---- Apply global output preferences and revoke incompatible native writes.
----@param settings cc.haptics.OutputSettings @(cc::haptics::OutputSettings) Enable flag and normalized strength. Re-enabling accepts new requests.
----@return boolean|nil @(cc::haptics::Status) Success or InvalidArgument for an invalid strength.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.setOutputSettings(settings) end
-
---- Submit a preset for asynchronous playback.
----@param target cc.haptics.TargetId @(cc::haptics::TargetId) Live connection identity.
----@param clip cc.haptics.HapticClip @(cc::haptics::HapticClip) Immutable clip retained through retirement.
----@param options? cc.haptics.PlayOptions @(cc::haptics::PlayOptions) Optional timing, track and gain settings.
----@return cc.haptics.PlaybackId|nil @(cc::haptics::Result<cc::haptics::PlaybackId>) Playback record or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.play(target, clip, options) end
-
---- Idempotently cancel one issued playback.
----@param playback cc.haptics.PlaybackId @(cc::haptics::PlaybackId) Identity issued by this scope.
----@return boolean|nil @(cc::haptics::Status) Admission status; the playback record reports retirement.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.stop(playback) end
-
---- Stop the current owner and previously scheduled work.
----@param target cc.haptics.TargetId @(cc::haptics::TargetId) Live physical target.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket completed after backend confirmation.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.stopTarget(target) end
-
---- Read a record, consuming a terminal result once.
----@param playback cc.haptics.PlaybackId @(cc::haptics::PlaybackId) Identity issued by this scope.
----@return cc.haptics.PlaybackSnapshot|nil @(cc::haptics::Result<cc::haptics::PlaybackSnapshot>) Current state or RecordGone after consumption.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.readPlayback(playback) end
-
---- Read a stop ticket, consuming terminal results once.
----@param operation cc.haptics.OperationId @(cc::haptics::OperationId) Ticket issued by this scope.
----@return cc.haptics.OperationSnapshot|nil @(cc::haptics::Result<cc::haptics::OperationSnapshot>) Current operation state or RecordGone.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.readOperation(operation) end
-
---- Acquire an exclusive handset lease.
----@param target cc.haptics.TargetId @(cc::haptics::TargetId) Current handset target.
----@param policy? cc.haptics.AcquirePolicy @(cc::haptics::AcquirePolicy) IfIdle by default; InterruptPreset allows an asynchronous handover.
----@return cc.haptics.RawSession|nil @(cc::haptics::Result<cc::haptics::RawSession>) Pending or Ready lease, or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.acquireRaw(target, policy) end
-
---- Submit one finite Android pulse.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param pulse cc.haptics.AndroidOneShot @(cc::haptics::AndroidOneShot) Duration and amplitude.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.android.oneShot(raw, pulse) end
-
---- Submit an Android waveform.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param waveform cc.haptics.AndroidWaveform @(cc::haptics::AndroidWaveform) Ordered finite amplitude steps.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.android.waveform(raw, waveform) end
-
---- Submit an Android predefined effect.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param effect cc.haptics.AndroidEffect @(cc::haptics::AndroidEffect) Effect with a known supported duration and safe output boundary.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or Unsupported.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.android.predefined(raw, effect) end
-
---- Submit an Android composition.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param composition cc.haptics.AndroidComposition @(cc::haptics::AndroidComposition) Ordered, bounded primitive sequence.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.android.composition(raw, composition) end
-
---- Submit an Android envelope.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param envelope cc.haptics.AndroidEnvelope @(cc::haptics::AndroidEnvelope) Finite ordered transitions.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.android.envelope(raw, envelope) end
-
---- Cancel the current effect, or withdraw a pending acquisition.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket for the owning scope, or a handle error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.android.cancel(raw) end
-
---- Start a finite Core Haptics player.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param pattern cc.haptics.ApplePattern @(cc::haptics::ApplePattern) Events, dynamic parameters and curves in seconds.
----@param replace? boolean @(bool) Stop the current player before starting this one.
----@return cc.haptics.RawPlayback|nil @(cc::haptics::Result<cc::haptics::RawPlayback>) Player identity and submission ticket, or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.apple.playPattern(raw, pattern, replace) end
-
---- Schedule parameters on this lease's active Apple player.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param player cc.haptics.RawPlayerId @(cc::haptics::RawPlayerId) Live identity from playPattern.
----@param parameters cc.haptics.AppleParameters @(cc::haptics::AppleParameters) Ordered updates within the existing pattern.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.apple.sendParameters(raw, player, parameters) end
-
---- Schedule one bounded native curve.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param player cc.haptics.RawPlayerId @(cc::haptics::RawPlayerId) Live identity from playPattern.
----@param curve cc.haptics.AppleParameterCurve @(cc::haptics::AppleParameterCurve) At most sixteen ordered control points within the pattern.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.apple.sendCurve(raw, player, curve) end
-
---- Stop this lease's identified Apple player.
----@param raw cc.haptics.RawSession @The owning handset lease.
----@param player cc.haptics.RawPlayerId @(cc::haptics::RawPlayerId) Live identity from playPattern.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket completed after native confirmation.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
-function cc.haptics.apple.stop(raw, player) end
 
 
 --- Input representation of a haptic preset.
@@ -384,37 +201,37 @@ cc.haptics.ImportPolicy = ImportPolicy
 --- Machine-readable cause of an unsuccessful request.
 ---@class cc.haptics.Error
 local Error = {
-	--- < Malformed, inconsistent or oversized input.
+	--- Malformed, inconsistent or oversized input.
 	InvalidAsset = 0,
-	--- < Unknown format version or no supported haptic content.
+	--- Unknown format version or no supported haptic content.
 	Unsupported = 1,
-	--- < Invalid request options, path or playback bounds.
+	--- Invalid request options, path or playback bounds.
 	InvalidArgument = 2,
-	--- < Resource could not be opened or read.
+	--- Resource could not be opened or read.
 	IoError = 3,
-	--- < No pending request slot is available.
+	--- No pending request slot is available.
 	QueueFull = 4,
-	--- < Another writer or stop transaction owns the target.
+	--- Another writer or stop transaction owns the target.
 	Busy = 5,
-	--- < Application output is suspended.
+	--- Application output is suspended.
 	NotFocused = 6,
-	--- < Target connection has retired.
+	--- Target connection has retired.
 	StaleTarget = 7,
-	--- < Safe output cannot currently be proved.
+	--- Safe output cannot currently be proved.
 	Unavailable = 8,
-	--- < Handle was never issued by this scope.
+	--- Handle was never issued by this scope.
 	NotFound = 9,
-	--- < Terminal record was consumed or evicted.
+	--- Terminal record was consumed or evicted.
 	RecordGone = 10,
-	--- < Expected native evidence did not arrive in time.
+	--- Expected native evidence did not arrive in time.
 	TimedOut = 11,
-	--- < Native output failed.
+	--- Native output failed.
 	BackendFailure = 12,
-	--- < The pending transaction was withdrawn.
+	--- The pending transaction was withdrawn.
 	Cancelled = 13,
-	--- < The platform denied permission to use the actuator.
+	--- The platform denied permission to use the actuator.
 	PermissionDenied = 14,
-	--- < Output is disabled or its global strength is zero.
+	--- Output is disabled or its global strength is zero.
 	Disabled = 15,
 }
 cc.haptics.Error = Error
@@ -444,16 +261,14 @@ end
 --- (static)
 ---@param path string @(std::string_view) Nonempty resource path. A recognized extension must match the content.
 ---@param options cc.haptics.ImportOptions @(cc::haptics::ImportOptions) Optional format and import policy, compatible by default.
----@return cc.haptics.ImportResult|nil @(cc::haptics::Result<cc::haptics::ImportResult>) Imported clip and diagnostics, or a resource access, format or validation error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.ImportResult|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::ImportResult>) Imported clip and diagnostics, or a resource access, format or validation error. Failure code and field diagnostics.
 function HapticClip:load(path, options)
 end
 
 --- Read a complete .haptic, .ahap or .he preset synchronously through the engine resource system.
 --- (static)
 ---@param path string @(std::string_view) Nonempty resource path. A recognized extension must match the content.
----@return cc.haptics.ImportResult|nil @(cc::haptics::Result<cc::haptics::ImportResult>) Imported clip and diagnostics, or a resource access, format or validation error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.ImportResult|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::ImportResult>) Imported clip and diagnostics, or a resource access, format or validation error. Failure code and field diagnostics.
 function HapticClip:load(path)
 end
 
@@ -461,27 +276,25 @@ end
 --- (static)
 ---@param bytes string @(std::string_view) Complete JSON document of at most 1 MiB, borrowed only during this call.
 ---@param options cc.haptics.ImportOptions @(cc::haptics::ImportOptions) Optional format and import policy, compatible by default.
----@return cc.haptics.ImportResult|nil @(cc::haptics::Result<cc::haptics::ImportResult>) Imported clip and diagnostics, or a field-specific validation error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.ImportResult|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::ImportResult>) Imported clip and diagnostics, or a field-specific validation error. Failure code and field diagnostics.
 function HapticClip:parse(bytes, options)
 end
 
 --- Compile Meta, AHAP or HE from length-delimited UTF-8 bytes. Embedded NUL bytes are invalid.
 --- (static)
 ---@param bytes string @(std::string_view) Complete JSON document of at most 1 MiB, borrowed only during this call.
----@return cc.haptics.ImportResult|nil @(cc::haptics::Result<cc::haptics::ImportResult>) Imported clip and diagnostics, or a field-specific validation error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.ImportResult|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::ImportResult>) Imported clip and diagnostics, or a field-specific validation error. Failure code and field diagnostics.
 function HapticClip:parse(bytes)
 end
 
 --- Native family used by a mobile route.
 ---@class cc.haptics.MobilePlatform
 local MobilePlatform = {
-	--- < Desktop or a route without a mobile backend.
+	--- Desktop or a route without a mobile backend.
 	None = 0,
-	--- < Android Vibrator on a handset or input device.
+	--- Android Vibrator on a handset or input device.
 	Android = 1,
-	--- < Core Haptics on a handset or controller locality.
+	--- Core Haptics on a handset or controller locality.
 	Apple = 2,
 }
 cc.haptics.MobilePlatform = MobilePlatform
@@ -489,13 +302,13 @@ cc.haptics.MobilePlatform = MobilePlatform
 --- Android predefined effects, following the platform IDs.
 ---@class cc.haptics.AndroidEffect
 local AndroidEffect = {
-	--- < Android EFFECT_CLICK.
+	--- Android EFFECT_CLICK.
 	Click = 0,
-	--- < Android EFFECT_DOUBLE_CLICK.
+	--- Android EFFECT_DOUBLE_CLICK.
 	DoubleClick = 1,
-	--- < Android EFFECT_TICK.
+	--- Android EFFECT_TICK.
 	Tick = 2,
-	--- < Android EFFECT_HEAVY_CLICK.
+	--- Android EFFECT_HEAVY_CLICK.
 	HeavyClick = 5,
 }
 cc.haptics.AndroidEffect = AndroidEffect
@@ -503,9 +316,9 @@ cc.haptics.AndroidEffect = AndroidEffect
 --- Dynamic Core Haptics control.
 ---@class cc.haptics.AppleControl
 local AppleControl = {
-	--- < Multiplies the base event intensity.
+	--- Multiplies the base event intensity.
 	Intensity = 0,
-	--- < Applies a signed offset to the base sharpness.
+	--- Applies a signed offset to the base sharpness.
 	Sharpness = 1,
 }
 cc.haptics.AppleControl = AppleControl
@@ -513,9 +326,9 @@ cc.haptics.AppleControl = AppleControl
 --- Preset voice pool.
 ---@class cc.haptics.Track
 local Track = {
-	--- < Eight normal voices per target.
+	--- Eight normal voices per target.
 	Normal = 0,
-	--- < Three priority burst voices per target.
+	--- Three priority burst voices per target.
 	Burst = 1,
 }
 cc.haptics.Track = Track
@@ -523,9 +336,9 @@ cc.haptics.Track = Track
 --- Logical start during cold initialization.
 ---@class cc.haptics.StartPolicy
 local StartPolicy = {
-	--- < Align immediate playback with the first writable instant.
+	--- Align immediate playback with the first writable instant.
 	Auto = 0,
-	--- < Keep the requested origin, including leading silence.
+	--- Keep the requested origin, including leading silence.
 	FixedTimeline = 1,
 }
 cc.haptics.StartPolicy = StartPolicy
@@ -533,15 +346,15 @@ cc.haptics.StartPolicy = StartPolicy
 --- Current physical Body writer.
 ---@class cc.haptics.Owner
 local Owner = {
-	--- < No writer.
+	--- No writer.
 	Idle = 0,
-	--- < Shared preset mixer.
+	--- Shared preset mixer.
 	Preset = 1,
-	--- < Legacy dual-motor state.
+	--- Legacy dual-motor state.
 	LegacyRumble = 2,
-	--- < File-backed audio haptics.
+	--- File-backed audio haptics.
 	LegacyPcm = 3,
-	--- < Exclusive handset lease.
+	--- Exclusive handset lease.
 	Raw = 4,
 }
 cc.haptics.Owner = Owner
@@ -549,15 +362,15 @@ cc.haptics.Owner = Owner
 --- Physical output availability.
 ---@class cc.haptics.Availability
 local Availability = {
-	--- < Accepts compatible starts.
+	--- Accepts compatible starts.
 	Available = 0,
-	--- < Waiting for the previous writer to become silent.
+	--- Waiting for the previous writer to become silent.
 	Stopping = 1,
-	--- < Stop evidence is missing.
+	--- Stop evidence is missing.
 	RouteFault = 2,
-	--- < Application output is suspended.
+	--- Application output is suspended.
 	NotFocused = 3,
-	--- < User settings suppress all Body output.
+	--- User settings suppress all Body output.
 	Disabled = 4,
 }
 cc.haptics.Availability = Availability
@@ -565,21 +378,21 @@ cc.haptics.Availability = Availability
 --- Observable playback lifecycle.
 ---@class cc.haptics.PlaybackState
 local PlaybackState = {
-	--- < Accepted and awaiting its logical start.
+	--- Accepted and awaiting its logical start.
 	Scheduled = 0,
-	--- < Participating in the mixer.
+	--- Participating in the mixer.
 	Active = 1,
-	--- < Reached its natural end.
+	--- Reached its natural end.
 	Completed = 2,
-	--- < Cancelled by a stop or lifecycle change.
+	--- Cancelled by a stop or lifecycle change.
 	Stopped = 3,
-	--- < Replaced by a higher priority voice or a different owner.
+	--- Replaced by a higher priority voice or a different owner.
 	Preempted = 4,
-	--- < Voice pool rejected the request.
+	--- Voice pool rejected the request.
 	Dropped = 5,
-	--- < Merged into another voice.
+	--- Merged into another voice.
 	Coalesced = 6,
-	--- < Output could not be completed.
+	--- Output could not be completed.
 	Failed = 7,
 }
 cc.haptics.PlaybackState = PlaybackState
@@ -587,23 +400,23 @@ cc.haptics.PlaybackState = PlaybackState
 --- Cause of playback retirement.
 ---@class cc.haptics.StopReason
 local StopReason = {
-	--- < No interruption.
+	--- No interruption.
 	None = 0,
-	--- < Explicit stop or scope release.
+	--- Explicit stop or scope release.
 	Requested = 1,
-	--- < Voice pool priority decision.
+	--- Voice pool priority decision.
 	Priority = 2,
-	--- < Window, animation or application lost focus.
+	--- Window, animation or application lost focus.
 	FocusLost = 3,
-	--- < Device or selected route changed.
+	--- Device or selected route changed.
 	EndpointLost = 4,
-	--- < Another writer took over.
+	--- Another writer took over.
 	Replaced = 5,
-	--- < A ready handset lease was idle for two seconds.
+	--- A ready handset lease was idle for two seconds.
 	IdleExpired = 6,
-	--- < User disabled all output.
+	--- User disabled all output.
 	Disabled = 7,
-	--- < A new output ceiling required stopping the previous write.
+	--- A new output ceiling required stopping the previous write.
 	Reconfigured = 8,
 }
 cc.haptics.StopReason = StopReason
@@ -611,13 +424,13 @@ cc.haptics.StopReason = StopReason
 --- Stop transaction progress.
 ---@class cc.haptics.OperationState
 local OperationState = {
-	--- < Awaiting evidence.
+	--- Awaiting evidence.
 	Pending = 0,
-	--- < Silence was confirmed.
+	--- Silence was confirmed.
 	Succeeded = 1,
-	--- < See the error.
+	--- See the error.
 	Failed = 2,
-	--- < Transaction was withdrawn.
+	--- Transaction was withdrawn.
 	Cancelled = 3,
 }
 cc.haptics.OperationState = OperationState
@@ -625,9 +438,9 @@ cc.haptics.OperationState = OperationState
 --- Conditions for acquiring the handset.
 ---@class cc.haptics.AcquirePolicy
 local AcquirePolicy = {
-	--- < Require a free target.
+	--- Require a free target.
 	IfIdle = 0,
-	--- < May interrupt a preset through a stop fence.
+	--- May interrupt a preset through a stop fence.
 	InterruptPreset = 1,
 }
 cc.haptics.AcquirePolicy = AcquirePolicy
@@ -635,13 +448,13 @@ cc.haptics.AcquirePolicy = AcquirePolicy
 --- Handset lease state.
 ---@class cc.haptics.RawState
 local RawState = {
-	--- < Waiting for the previous writer.
+	--- Waiting for the previous writer.
 	Pending = 0,
-	--- < Owns the target.
+	--- Owns the target.
 	Ready = 1,
-	--- < Released or invalidated.
+	--- Released or invalidated.
 	Closed = 2,
-	--- < Acquisition failed.
+	--- Acquisition failed.
 	Failed = 3,
 }
 cc.haptics.RawState = RawState
@@ -670,8 +483,7 @@ cc.haptics.HapticTime = HapticTime
 
 --- Compute a future instant.
 ---@param deltaMs number @(double) Finite nonnegative millisecond offset.
----@return cc.haptics.HapticTime|nil @(cc::haptics::Result<cc::haptics::HapticTime>) Instant from the same clock or InvalidArgument on overflow.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.HapticTime|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::HapticTime>) Instant from the same clock or InvalidArgument on overflow. Failure code and field diagnostics.
 function HapticTime:afterMs(deltaMs)
 end
 
@@ -682,8 +494,7 @@ local RawSession = {}
 cc.haptics.RawSession = RawSession
 
 --- Cancel the current effect, or withdraw a pending acquisition.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket for the owning scope, or a handle error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket for the owning scope, or a handle error. Failure code and field diagnostics.
 function RawSession:cancel()
 end
 
@@ -693,60 +504,52 @@ end
 
 --- Submit an Android composition.
 ---@param composition cc.haptics.AndroidComposition @(cc::haptics::AndroidComposition) Ordered, bounded primitive sequence.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error. Failure code and field diagnostics.
 function RawSession:composition(composition)
 end
 
 --- Submit an Android envelope.
 ---@param envelope cc.haptics.AndroidEnvelope @(cc::haptics::AndroidEnvelope) Finite ordered transitions.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error. Failure code and field diagnostics.
 function RawSession:envelope(envelope)
 end
 
 --- Submit one finite Android pulse.
 ---@param pulse cc.haptics.AndroidOneShot @(cc::haptics::AndroidOneShot) Duration and amplitude.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error. Failure code and field diagnostics.
 function RawSession:oneShot(pulse)
 end
 
 --- Start a finite Core Haptics player.
 ---@param pattern cc.haptics.ApplePattern @(cc::haptics::ApplePattern) Events, dynamic parameters and curves in seconds.
 ---@param replace boolean @(bool) Stop the current player before starting this one.
----@return cc.haptics.RawPlayback|nil @(cc::haptics::Result<cc::haptics::RawPlayback>) Player identity and submission ticket, or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.RawPlayback|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::RawPlayback>) Player identity and submission ticket, or an admission error. Failure code and field diagnostics.
 function RawSession:playPattern(pattern, replace)
 end
 
 --- Start a finite Core Haptics player.
 ---@param pattern cc.haptics.ApplePattern @(cc::haptics::ApplePattern) Events, dynamic parameters and curves in seconds.
----@return cc.haptics.RawPlayback|nil @(cc::haptics::Result<cc::haptics::RawPlayback>) Player identity and submission ticket, or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.RawPlayback|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::RawPlayback>) Player identity and submission ticket, or an admission error. Failure code and field diagnostics.
 function RawSession:playPattern(pattern)
 end
 
 --- Submit an Android predefined effect.
 ---@param effect cc.haptics.AndroidEffect @(cc::haptics::AndroidEffect) Effect with a known supported duration and safe output boundary.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or Unsupported.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or Unsupported. Failure code and field diagnostics.
 function RawSession:predefined(effect)
 end
 
 --- Schedule one bounded native curve.
 ---@param player cc.haptics.RawPlayerId @(cc::haptics::RawPlayerId) Live identity from playPattern.
 ---@param curve cc.haptics.AppleParameterCurve @(cc::haptics::AppleParameterCurve) At most sixteen ordered control points within the pattern.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error. Failure code and field diagnostics.
 function RawSession:sendCurve(player, curve)
 end
 
 --- Schedule parameters on this lease's active Apple player.
 ---@param player cc.haptics.RawPlayerId @(cc::haptics::RawPlayerId) Live identity from playPattern.
 ---@param parameters cc.haptics.AppleParameters @(cc::haptics::AppleParameters) Ordered updates within the existing pattern.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error. Failure code and field diagnostics.
 function RawSession:sendParameters(player, parameters)
 end
 
@@ -757,15 +560,13 @@ end
 
 --- Stop this lease's identified Apple player.
 ---@param player cc.haptics.RawPlayerId @(cc::haptics::RawPlayerId) Live identity from playPattern.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket completed after native confirmation.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket completed after native confirmation. Failure code and field diagnostics.
 function RawSession:stop(player)
 end
 
 --- Submit an Android waveform.
 ---@param waveform cc.haptics.AndroidWaveform @(cc::haptics::AndroidWaveform) Ordered finite amplitude steps.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Native submission ticket or an admission error. Failure code and field diagnostics.
 function RawSession:waveform(waveform)
 end
 
@@ -778,15 +579,13 @@ cc.haptics.HapticScope = HapticScope
 --- Acquire an exclusive handset lease.
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Current handset target.
 ---@param policy cc.haptics.AcquirePolicy @(cc::haptics::AcquirePolicy) IfIdle by default; InterruptPreset allows an asynchronous handover.
----@return cc.haptics.RawSession|nil @(cc::haptics::Result<cc::haptics::RawSession>) Pending or Ready lease, or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.RawSession|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::RawSession>) Pending or Ready lease, or an admission error. Failure code and field diagnostics.
 function HapticScope:acquireRaw(target, policy)
 end
 
 --- Acquire an exclusive handset lease.
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Current handset target.
----@return cc.haptics.RawSession|nil @(cc::haptics::Result<cc::haptics::RawSession>) Pending or Ready lease, or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.RawSession|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::RawSession>) Pending or Ready lease, or an admission error. Failure code and field diagnostics.
 function HapticScope:acquireRaw(target)
 end
 
@@ -798,44 +597,38 @@ end
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Live connection identity.
 ---@param clip cc.haptics.HapticClip @(cc::haptics::HapticClip) Immutable clip retained through retirement.
 ---@param options cc.haptics.PlayOptions @(cc::haptics::PlayOptions) Optional timing, track and gain settings.
----@return cc.haptics.PlaybackId|nil @(cc::haptics::Result<cc::haptics::PlaybackId>) Playback record or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.PlaybackId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::PlaybackId>) Playback record or an admission error. Failure code and field diagnostics.
 function HapticScope:play(target, clip, options)
 end
 
 --- Submit a preset for asynchronous playback.
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Live connection identity.
 ---@param clip cc.haptics.HapticClip @(cc::haptics::HapticClip) Immutable clip retained through retirement.
----@return cc.haptics.PlaybackId|nil @(cc::haptics::Result<cc::haptics::PlaybackId>) Playback record or an admission error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.PlaybackId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::PlaybackId>) Playback record or an admission error. Failure code and field diagnostics.
 function HapticScope:play(target, clip)
 end
 
 --- Read a stop ticket, consuming terminal results once.
 ---@param operation cc.haptics.OperationId @(cc::haptics::OperationId) Ticket issued by this scope.
----@return cc.haptics.OperationSnapshot|nil @(cc::haptics::Result<cc::haptics::OperationSnapshot>) Current operation state or RecordGone.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationSnapshot|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationSnapshot>) Current operation state or RecordGone. Failure code and field diagnostics.
 function HapticScope:readOperation(operation)
 end
 
 --- Read a record, consuming a terminal result once.
 ---@param playback cc.haptics.PlaybackId @(cc::haptics::PlaybackId) Identity issued by this scope.
----@return cc.haptics.PlaybackSnapshot|nil @(cc::haptics::Result<cc::haptics::PlaybackSnapshot>) Current state or RecordGone after consumption.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.PlaybackSnapshot|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::PlaybackSnapshot>) Current state or RecordGone after consumption. Failure code and field diagnostics.
 function HapticScope:readPlayback(playback)
 end
 
 --- Idempotently cancel one issued playback.
 ---@param playback cc.haptics.PlaybackId @(cc::haptics::PlaybackId) Identity issued by this scope.
----@return boolean|nil @(cc::haptics::Status) Admission status; the playback record reports retirement.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return boolean|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Status) Admission status; the playback record reports retirement. Failure code and field diagnostics.
 function HapticScope:stop(playback)
 end
 
 --- Stop the current owner and previously scheduled work.
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Live physical target.
----@return cc.haptics.OperationId|nil @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket completed after backend confirmation.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.OperationId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::OperationId>) Stop ticket completed after backend confirmation. Failure code and field diagnostics.
 function HapticScope:stopTarget(target)
 end
 
@@ -847,14 +640,12 @@ cc.haptics.HapticService = HapticService
 
 --- Read live route and ownership information.
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Connection identity issued by this service.
----@return cc.haptics.Capabilities|nil @(cc::haptics::Result<cc::haptics::Capabilities>) Snapshot or StaleTarget.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.Capabilities|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::Capabilities>) Snapshot or StaleTarget. Failure code and field diagnostics.
 function HapticService:capabilities(target)
 end
 
 --- Create a separately cancellable playback scope.
----@return cc.haptics.HapticScope|nil @(cc::haptics::Result<cc::haptics::HapticScope>) Move-only scope or QueueFull.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.HapticScope|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::HapticScope>) Move-only scope or QueueFull. Failure code and field diagnostics.
 function HapticService:createScope()
 end
 
@@ -865,14 +656,12 @@ end
 
 --- Resolve a connected gamepad.
 ---@param deviceId integer @(cc::input::DeviceId) Connection ID from the input frame.
----@return cc.haptics.TargetId|nil @(cc::haptics::Result<cc::haptics::TargetId>) Preset-capable Body target or a route error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.TargetId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::TargetId>) Preset-capable Body target or a route error. Failure code and field diagnostics.
 function HapticService:gamepad(deviceId)
 end
 
 --- Resolve the current handset.
----@return cc.haptics.TargetId|nil @(cc::haptics::Result<cc::haptics::TargetId>) Handset target or Unsupported.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return cc.haptics.TargetId|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Result<cc::haptics::TargetId>) Handset target or Unsupported. Failure code and field diagnostics.
 function HapticService:handset()
 end
 
@@ -882,33 +671,28 @@ function HapticService:now()
 end
 
 --- Prepare a silent USB stream for up to two seconds while the Body remains idle.
---- Poll pcmPreparing and pcmPrepared in Capabilities. Playback acquires the HID mode separately.
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Idle, paired target with measured mode timing.
----@return boolean|nil @(cc::haptics::Status) Request acceptance or a target, focus, capability or occupancy error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return boolean|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Status) Request acceptance or a target, focus, capability or occupancy error. Poll pcmPreparing and pcmPrepared in Capabilities. Playback acquires the HID mode separately. Failure code and field diagnostics.
 function HapticService:preparePcm(target)
 end
 
 --- Replace the current connection's complete local calibration.
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Live connection identity.
 ---@param profile cc.haptics.HapticCalibration @(cc::haptics::HapticCalibration) Version-one profile. Omitted fields use the documented defaults.
----@return boolean|nil @(cc::haptics::Status) Success or a validation or target error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return boolean|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Status) Success or a validation or target error. Failure code and field diagnostics.
 function HapticService:setCalibration(target, profile)
 end
 
 --- Apply global output preferences and revoke incompatible native writes.
 ---@param settings cc.haptics.OutputSettings @(cc::haptics::OutputSettings) Enable flag and normalized strength. Re-enabling accepts new requests.
----@return boolean|nil @(cc::haptics::Status) Success or InvalidArgument for an invalid strength.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return boolean|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Status) Success or InvalidArgument for an invalid strength. Failure code and field diagnostics.
 function HapticService:setOutputSettings(settings)
 end
 
 --- Apply verified waveform-mode timing to the current idle USB controller connection.
 ---@param target cc.haptics.TargetId @(cc::haptics::TargetId) Target with a uniquely paired four-channel audio endpoint.
 ---@param timing cc.haptics.PcmModeTiming @(cc::haptics::PcmModeTiming) Measured entry and exit guards, or two zeros to select ordinary rumble.
----@return boolean|nil @(cc::haptics::Status) Success, Busy for an occupied target, or a target, capability or validation error.
----@return cc.haptics.ErrorInfo|nil error @Failure code and field diagnostics.
+---@return boolean|nil, cc.haptics.ErrorInfo|nil error # @(cc::haptics::Status) Success, Busy for an occupied target, or a target, capability or validation error. Failure code and field diagnostics.
 function HapticService:setPcmModeTiming(target, timing)
 end
 
