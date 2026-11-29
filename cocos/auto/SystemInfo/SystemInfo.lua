@@ -4,6 +4,11 @@ local SystemInfo = {}
 cc.SystemInfo = SystemInfo
 
 --- (static)
+---@return integer|nil @(std::optional<unsigned int>)
+function SystemInfo:getAvailableCpuCount()
+end
+
+--- (static)
 ---@return cc.SystemInfoSnapshot @(cc::ValueMap)
 function SystemInfo:getBatteryStatus()
 end
