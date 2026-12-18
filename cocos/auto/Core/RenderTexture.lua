@@ -182,119 +182,141 @@ end
 function RenderTexture:newImage(imageCallback)
 end
 
---- saves the texture into a file. The format could be JPG or PNG. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
---- Notes: since v3.x, saveToFile will generate a custom command, which will be called in the following
---- render->render().
---- So if this function is called in a event handler, the actual save file will be called in the next frame. If we
---- switch to a different scene, the game will crash.
---- To solve this, add Director::getInstance()->getRenderer()->render(); after this function.
----
----@param filename string @(std::string_view) The file name.
----@param format cc.Image.Format @(cc::Image::Format) The image format.
----@param isRGBA boolean @(bool) The file is RGBA or not.
----@param callback function @(cc::RenderTexture::SaveFileCallbackType) When the file is save finished,it will callback this function.
----@return boolean @(bool) Returns true if the operation is successful.
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param format cc.Image.Format @(cc::Image::Format) PNG or JPG matching the filename extension.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@param callback fun(target:cc.RenderTexture, path:string) @Called during rendering even if saving failed.
+---@return boolean @(bool) True if queued. File creation may still fail.
 function RenderTexture:saveToFile(filename, format, isRGBA, callback)
 end
 
---- saves the texture into a file. The format could be JPG or PNG. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
---- Notes: since v3.x, saveToFile will generate a custom command, which will be called in the following
---- render->render().
---- So if this function is called in a event handler, the actual save file will be called in the next frame. If we
---- switch to a different scene, the game will crash.
---- To solve this, add Director::getInstance()->getRenderer()->render(); after this function.
----
----@param filename string @(std::string_view) The file name.
----@param format cc.Image.Format @(cc::Image::Format) The image format.
----@param isRGBA boolean @(bool) The file is RGBA or not.
----@return boolean @(bool) Returns true if the operation is successful.
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param format cc.Image.Format @(cc::Image::Format) PNG or JPG matching the filename extension.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@return boolean @(bool) True if queued. File creation may still fail.
 function RenderTexture:saveToFile(filename, format, isRGBA)
 end
 
---- Saves the texture into a file using JPEG format. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
----
----@param filename string @(std::string_view) The file name.
----@param isRGBA boolean @(bool) The file is RGBA or not.
----@param param3 function @(cc::RenderTexture::SaveFileCallbackType)
----@return boolean @(bool) Returns true if the operation is successful.
-function RenderTexture:saveToFile(filename, isRGBA, param3)
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@param callback fun(target:cc.RenderTexture, path:string) @Called during rendering even if saving failed.
+---@return boolean @(bool) True if queued. File creation may still fail.
+function RenderTexture:saveToFile(filename, isRGBA, callback)
 end
 
---- saves the texture into a file. The format could be JPG or PNG. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
---- Notes: since v3.x, saveToFile will generate a custom command, which will be called in the following
---- render->render().
---- So if this function is called in a event handler, the actual save file will be called in the next frame. If we
---- switch to a different scene, the game will crash.
---- To solve this, add Director::getInstance()->getRenderer()->render(); after this function.
----
----@param filename string @(std::string_view) The file name.
----@param format cc.Image.Format @(cc::Image::Format) The image format.
----@return boolean @(bool) Returns true if the operation is successful.
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param format cc.Image.Format @(cc::Image::Format) PNG or JPG matching the filename extension.
+---@return boolean @(bool) True if queued. File creation may still fail.
 function RenderTexture:saveToFile(filename, format)
 end
 
---- Saves the texture into a file using JPEG format. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
----
----@param filename string @(std::string_view) The file name.
----@param isRGBA boolean @(bool) The file is RGBA or not.
----@return boolean @(bool) Returns true if the operation is successful.
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@return boolean @(bool) True if queued. File creation may still fail.
 function RenderTexture:saveToFile(filename, isRGBA)
 end
 
---- Saves the texture into a file using JPEG format. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
----
----@param filename string @(std::string_view) The file name.
----@return boolean @(bool) Returns true if the operation is successful.
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@return boolean @(bool) True if queued. File creation may still fail.
 function RenderTexture:saveToFile(filename)
 end
 
---- saves the texture into a file in non-PMA. The format could be JPG or PNG. The file will be saved in the
---- Documents folder. Returns true if the operation is successful.
---- Notes: since v3.x, saveToFile will generate a custom command, which will be called in the following
---- render->render().
---- So if this function is called in a event handler, the actual save file will be called in the next frame. If we
---- switch to a different scene, the game will crash.
---- To solve this, add Director::getInstance()->getRenderer()->render(); after this function.
----
----@param fileName string @(std::string_view)
----@param format cc.Image.Format @(cc::Image::Format) The image format.
----@param isRGBA boolean @(bool) The file is RGBA or not.
----@param callback function @(cc::RenderTexture::SaveFileCallbackType) When the file is save finished,it will callback this function.
----@return boolean @(bool) Returns true if the operation is successful.
-function RenderTexture:saveToFileAsNonPMA(fileName, format, isRGBA, callback)
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+--- Remove premultiplication when the texture is marked premultiplied.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param format cc.Image.Format @(cc::Image::Format) PNG or JPG matching the filename extension.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@param callback fun(target:cc.RenderTexture, path:string) @Called during rendering even if saving failed.
+---@return boolean @(bool) True if queued. File creation may still fail.
+function RenderTexture:saveToFileAsNonPMA(filename, format, isRGBA, callback)
 end
 
---- Saves the texture into a file using JPEG format. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
----
----@param filename string @(std::string_view) The file name.
----@param isRGBA boolean @(bool) The file is RGBA or not.
----@param param3 function @(cc::RenderTexture::SaveFileCallbackType)
----@return boolean @(bool) Returns true if the operation is successful.
-function RenderTexture:saveToFileAsNonPMA(filename, isRGBA, param3)
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+--- Remove premultiplication when the texture is marked premultiplied.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@param callback fun(target:cc.RenderTexture, path:string) @Called during rendering even if saving failed.
+---@return boolean @(bool) True if queued. File creation may still fail.
+function RenderTexture:saveToFileAsNonPMA(filename, isRGBA, callback)
 end
 
---- Saves the texture into a file using JPEG format. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
----
----@param filename string @(std::string_view) The file name.
----@param isRGBA boolean @(bool) The file is RGBA or not.
----@return boolean @(bool) Returns true if the operation is successful.
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+--- Remove premultiplication when the texture is marked premultiplied.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@return boolean @(bool) True if queued. File creation may still fail.
 function RenderTexture:saveToFileAsNonPMA(filename, isRGBA)
 end
 
---- Saves the texture into a file using JPEG format. The file will be saved in the Documents folder.
---- Returns true if the operation is successful.
----
----@param filename string @(std::string_view) The file name.
----@return boolean @(bool) Returns true if the operation is successful.
+--- Queue a save during rendering. The synchronous read may see an earlier completed draw.
+--- Remove premultiplication when the texture is marked premultiplied.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@return boolean @(bool) True if queued. File creation may still fail.
 function RenderTexture:saveToFileAsNonPMA(filename)
+end
+
+--- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Save the stored RGB values unchanged, including premultiplied colors.
+--- Requires a copyable, single-sample RGBA8 attachment with one layer and one mip level.
+--- Accepted callbacks run in request order on a later main-thread update. Pausing delays them.
+--- Shutdown drains submitted writes without calling pending callbacks. Limit outstanding requests to control memory.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@param callback fun(target:cc.RenderTexture, path:string, ok:boolean) @The full output path and the readback and save result.
+---@return boolean @(bool) True if accepted. Rejection schedules no callback. Other backends return false.
+function RenderTexture:saveToFileAsync(filename, isRGBA, callback)
+end
+
+--- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Save the stored RGB values unchanged, including premultiplied colors.
+--- This overload has no completion notification. Use the three-argument form to observe failures.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@return boolean @(bool) True if accepted. Rejection schedules no callback. Other backends return false.
+function RenderTexture:saveToFileAsync(filename, isRGBA)
+end
+
+--- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Save the stored RGB values unchanged, including premultiplied colors.
+--- This overload has no completion notification. Use the three-argument form to observe failures.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@return boolean @(bool) True if accepted. Rejection schedules no callback. Other backends return false.
+function RenderTexture:saveToFileAsync(filename)
+end
+
+--- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Convert premultiplied RGB to straight RGB on the worker if the texture is marked premultiplied.
+--- Requires a copyable, single-sample RGBA8 attachment with one layer and one mip level.
+--- Accepted callbacks run in request order on a later main-thread update. Pausing delays them.
+--- Shutdown drains submitted writes without calling pending callbacks. Limit outstanding requests to control memory.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@param callback fun(target:cc.RenderTexture, path:string, ok:boolean) @The full output path and the readback and save result.
+---@return boolean @(bool) True if accepted. Rejection schedules no callback. Other backends return false.
+function RenderTexture:saveToFileAsNonPMAAsync(filename, isRGBA, callback)
+end
+
+--- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Convert premultiplied RGB to straight RGB on the worker if the texture is marked premultiplied.
+--- This overload has no completion notification. Use the three-argument form to observe failures.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@param isRGBA boolean @(bool) Keep alpha in PNG output. JPEG always writes RGB.
+---@return boolean @(bool) True if accepted. Rejection schedules no callback. Other backends return false.
+function RenderTexture:saveToFileAsNonPMAAsync(filename, isRGBA)
+end
+
+--- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Convert premultiplied RGB to straight RGB on the worker if the texture is marked premultiplied.
+--- This overload has no completion notification. Use the three-argument form to observe failures.
+---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
+---@return boolean @(bool) True if accepted. Rejection schedules no callback. Other backends return false.
+function RenderTexture:saveToFileAsNonPMAAsync(filename)
 end
 
 --- Set a valve to control whether or not render its children into the texture automatically.
