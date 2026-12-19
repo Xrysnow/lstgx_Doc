@@ -13,6 +13,13 @@ end
 function SystemInfo:getBatteryStatus()
 end
 
+---
+--- Read build metadata without creating a window, device or preferences file.
+--- (static)
+---@return cc.BuildInfoSnapshot @(cc::ValueMap) A snapshot with engineVersion, buildType (DEBUG or RELEASE), profiler and glStateCache.
+function SystemInfo:getBuild()
+end
+
 --- (static)
 ---@param identifiers boolean @(bool)
 ---@return cc.SystemInfoSnapshot @(cc::ValueMap)
@@ -33,6 +40,20 @@ end
 ---@param path string @(std::string_view)
 ---@return cc.SystemInfoSnapshot @(cc::ValueMap)
 function SystemInfo:getDiskSpace(path)
+end
+
+---
+--- Read the renderer's last published snapshot of the active device.
+--- Check ok before using api, multithreaded, vendor, renderer, deviceName,
+--- extensions, limits or features. Missing fields have reasons in missing.
+--- A backend fallback can make api differ from cocos.gfx.desired_api.
+--- Query again after device recreation. Earlier copies stay unchanged.
+---
+--- Before publication, after loss or after destruction, ok is false
+--- and error describes the state.
+--- (static)
+---@return cc.GraphicsInfoSnapshot @(cc::ValueMap) An independent snapshot of the device or its unavailability.
+function SystemInfo:getGraphics()
 end
 
 --- (static)

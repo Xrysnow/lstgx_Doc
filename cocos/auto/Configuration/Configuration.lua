@@ -1,192 +1,65 @@
---- @brief Configuration contains some openGL variables
---- @since v0.99.0
+---
+--- Per-application preferences for the engine and game.
+---
+--- Use on the engine thread. Configure application directories before the first
+--- read or write. The first access loads PersistentData/configuration.json.
+--- A directory that is not ready yet is retried on the next access.
+---
+--- Only exact built-in names have engine defaults or validation rules. Other
+--- UTF-8 keys are available to projects without registration, including keys
+--- starting with "cocos.". Names are case-sensitive and dots are literal.
+---
+--- Device creation reads cocos.gfx.desired_api and cocos.gfx.multithreaded.
+--- Initial desktop fullscreen creation reads cocos.window.fullscreen_exclusive.
+--- See document/configuration.md for all built-ins and their read points.
+--- Use cc.SystemInfo:getBuild() and cc.SystemInfo:getGraphics() to inspect the current session.
 ---@class cc.Configuration
 local Configuration = {}
 cc.Configuration = Configuration
 
---- Returns whether or not an OpenGL extension is supported.
 ---
----@param searchName string @(std::string_view) A given search name.
----@return boolean @(bool) Is true if an OpenGL extension is supported.
-function Configuration:checkForGLExtension(searchName)
-end
-
---- Gathers OpenGL GPU information.
----@return cc.Configuration @(void) self
-function Configuration:gatherGPUInfo()
-end
-
---- get 3d animate quality
----@return number @(cc::Animate3DQuality)
-function Configuration:getAnimate3DQuality()
-end
-
---- Returns the Configuration info.
+--- Read a preference without saving a default or fallback.
+--- A saved choice can differ from the active device or window state.
+--- Modifying a returned array or dictionary does not change the saved value.
 ---
----@return string @(std::string) The Configuration info.
-function Configuration:getInfo()
+---@param key cc.ConfigurationKey @(std::string_view) Exact UTF-8 name of a built-in or application preference.
+---@param fallback cc.ConfigurationValue @(cc::Value) Used only when both the override and built-in default are absent.
+---@return cc.ConfigurationValue @(cc::Value) An independent copy of the override, built-in default or fallback, in that order.
+function Configuration:getValue(key, fallback)
 end
 
----@return number @(int)
-function Configuration:getMaxAttributes()
-end
-
---- OpenGL Max Modelview Stack Depth.
 ---
----@return number @(int) The OpenGL Max Modelview Stack Depth.
-function Configuration:getMaxModelviewStackDepth()
-end
-
---- Max supported directional lights in a shader, for MeshRenderer.
+--- Read a preference without saving a default or fallback.
+--- A saved choice can differ from the active device or window state.
+--- Modifying a returned array or dictionary does not change the saved value.
 ---
---- @since v3.3
----@return number @(int) Maximum supported directional lights in a shader.
-function Configuration:getMaxSupportDirLightInShader()
-end
-
---- Max supported point lights in a shader, for MeshRenderer.
----
---- @since v3.3
----@return number @(int) Maximum supported point lights in a shader.
-function Configuration:getMaxSupportPointLightInShader()
-end
-
---- Max supported spot lights in a shader, for MeshRenderer.
----
---- @since v3.3
----@return number @(int) Maximum supported spot lights in a shader.
-function Configuration:getMaxSupportSpotLightInShader()
-end
-
---- OpenGL Max texture size.
----
----@return number @(int) The OpenGL Max texture size.
-function Configuration:getMaxTextureSize()
-end
-
---- Returns the maximum texture units.
----
---- @since v2.0.0
----@return number @(int) The maximum texture units.
-function Configuration:getMaxTextureUnits()
-end
-
---- Returns a stored Value snapshot, or the default only when the key is absent.
----
----@param key string|number @(std::string_view) A given key.
----@param defaultValue any @(cc::Value) if not find the value, return the defaultValue.
----@return any @(const cc::Value&)
-function Configuration:getValue(key, defaultValue)
-end
-
---- Returns a stored Value snapshot, or the default only when the key is absent.
----
----@param key string|number @(std::string_view) A given key.
----@return any @(const cc::Value&)
+---@param key cc.ConfigurationKey @(std::string_view) Exact UTF-8 name of a built-in or application preference.
+---@return cc.ConfigurationValue @(cc::Value) An independent copy of the override, built-in default or fallback, in that order.
 function Configuration:getValue(key)
 end
 
---- Initialize method.
 ---
----@return boolean @(bool) Is true if initialize success.
-function Configuration:init()
-end
-
---- Loads a config file. Existing keys, including Null values, are kept; new keys are added.
+--- Save one change synchronously. An identical override or removal of an
+--- absent key succeeds without writing. Explicitly saving a default pins it.
+--- Removing an override lets future defaults take effect.
 ---
----@param filename string @(std::string_view) Config file name.
----@return cc.Configuration @(void) self
-function Configuration:loadConfigFile(filename)
-end
-
---- Sets a new keyvalue pair  in the configuration dictionary.
+--- A successful change is immediately readable. Objects already initialized
+--- keep their current settings until their own next read point.
+--- Use one writer per profile and save when the user confirms a change.
 ---
----@param key string|number @(std::string_view) A given key.
----@param value any @(cc::Value) A given value.
----@return cc.Configuration @(void) self
+--- Values can contain booleans, finite numbers, UTF-8 strings, arrays and
+--- string-keyed maps. Nest at most 64 containers. nil is only valid at
+--- the top level to remove a key.
+---
+---@param key cc.ConfigurationKey @(std::string_view) Exact UTF-8 name. Only built-ins have platform and range restrictions.
+---@param value cc.ConfigurationValue @(cc::Value) New preference or nil to remove the override.
+---@return boolean @(bool) True on success. Validation or I/O failure returns false and retains the previous preference.
 function Configuration:setValue(key, value)
 end
 
---- Whether or not ATITC Texture Compressed is supported.
 ---
----@return boolean @(bool) Is true if supports ATITC Texture Compressed.
-function Configuration:supportsATITC()
-end
-
---- Whether or not BGRA8888 textures are supported.
----
---- @since v0.99.2
----@return boolean @(bool) Is true if supports BGRA8888 textures.
-function Configuration:supportsBGRA8888()
-end
-
---- Whether or not glDiscardFramebufferEXT is supported.
---- @since v0.99.2
----@return boolean @(bool) Is true if supports glDiscardFramebufferEXT.
-function Configuration:supportsDiscardFramebuffer()
-end
-
---- Whether or not ETC1 Texture Compressed is supported.
----
---- *
----@return boolean @(bool) Is true if supports ETC1 Texture Compressed.
-function Configuration:supportsETC()
-end
-
---- Whether or not glMapBuffer() is supported.
----
---- On Desktop it returns `true`.
---- On Mobile it checks for the extension `GL_OES_mapbuffer`
----
---- @since v3.13
----@return boolean @(bool) Whether or not `glMapBuffer()` is supported.
-function Configuration:supportsMapBuffer()
-end
-
---- Whether or not the GPU supports NPOT (Non Power Of Two) textures.
---- OpenGL ES 2.0 already supports NPOT (iOS).
----
---- @since v0.99.2
----@return boolean @(bool) Is true if supports NPOT.
-function Configuration:supportsNPOT()
-end
-
---- Whether or not OES_depth24 is supported.
----
---- @since v2.0.0
----@return boolean @(bool) Is true if supports OES_depth24.
-function Configuration:supportsOESDepth24()
-end
-
---- Whether or not OES_Packed_depth_stencil is supported.
----
---- @since v2.0.0
----@return boolean @(bool) Is true if supports OES_Packed_depth_stencil.
-function Configuration:supportsOESPackedDepthStencil()
-end
-
---- Whether or not PVR Texture Compressed is supported.
----
----@return boolean @(bool) Is true if supports PVR Texture Compressed.
-function Configuration:supportsPVRTC()
-end
-
---- Whether or not S3TC Texture Compressed is supported.
----
----@return boolean @(bool) Is true if supports S3TC Texture Compressed.
-function Configuration:supportsS3TC()
-end
-
---- Whether or not shareable VAOs are supported.
----
---- @since v2.0.0
----@return boolean @(bool) Is true if supports shareable VAOs.
-function Configuration:supportsShareableVAO()
-end
-
---- Returns a shared instance of Configuration.
----
+--- Get the engine-owned singleton without loading preferences or creating a file.
 --- (static)
----@return cc.Configuration @(cc::Configuration*) The engine-owned singleton; no Lua constructor or owning GC.
+---@return cc.Configuration @(cc::Configuration*) The shared configuration for this engine session.
 function Configuration:getInstance()
 end

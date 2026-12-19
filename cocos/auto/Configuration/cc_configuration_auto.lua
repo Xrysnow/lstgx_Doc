@@ -2,11 +2,28 @@
 --- Tag: cc_configuration
 ------------------------------
 
---- Configuration Value contract: nil/boolean/number/binary string, dense arrays,
---- and string-key dictionaries (empty table = dictionary), recursively copied.
---- Mixed/sparse/invalid-key tables, unsupported values, cycles and nesting beyond
---- 64 tables are rejected. Raw entries are read without invoking metamethods.
---- Missing keys use the default (nil when omitted); a stored Null returns nil.
---- Table defaults and returned tables are independent snapshots.
---- Keys and ordinary string arguments also accept numbers.
+--- Case-sensitive UTF-8 name. Application keys need no registration or prefix.
+--- Numeric keys are converted to strings. Dots do not create nested objects.
+---@alias cc.ConfigurationKey
+---| "cocos.gfx.desired_api" # Device creation. 1 GLES 2, 2 GLES 3, 3 Metal, 4 Vulkan. Platform restrictions apply.
+---| "cocos.gfx.multithreaded" # Boolean, default true. Read when setting up the device agent.
+---| "cocos.window.fullscreen_exclusive" # Initial desktop fullscreen only. True requests exclusive, false borderless, nil follows the window creation path.
+---| "cocos.gamepad.windows.wgi" # Boolean, default false. Read on first Windows gamepad service maintenance.
+---| "cocos.fps" # Positive FPS, default 60. Director initial frame interval.
+---| "cocos.display_fps" # Boolean, default false. Director initial statistics display.
+---| "cocos.render.projection" # Director initial projection. "3d" by default, also "2d" or "custom".
+---| "cocos.texture.pixel_format_for_png" # Director default alpha format. "rgba8888" by default, also "rgba4444" or "rgba5551".
+---| "cocos.texture.pvrv2_has_alpha_premultiplied" # Boolean, default false. PVR v2 at Director initialization.
+---| "cocos.texture.astc_has_pma" # Boolean, default true. ASTC at Director initialization.
+---| "cocos.texture.etc2_has_pma" # Boolean, default false. ETC2 at Director initialization.
+---| "cocos.3d.animate_quality" # Each new animation. 0 skip, 1 low (default), 2 high.
+---| "cocos.3d.max_dir_light_in_shader" # Directional lights, integer 0 to 4, default 1. Fixed at graphics device creation.
+---| "cocos.3d.max_point_light_in_shader" # Point lights, integer 0 to 4, default 1. Fixed at graphics device creation.
+---| "cocos.3d.max_spot_light_in_shader" # Spot lights, integer 0 to 4, default 1. Fixed at graphics device creation.
+---| string # Any application-defined key.
+---| number # Converted to a string.
 
+--- Use dense 1-based arrays or string-keyed dictionaries. An empty table is a dictionary.
+--- Cycles, sparse arrays and mixed key types can raise a Lua conversion error.
+--- Pass nil explicitly to remove a preference. Omitting the argument is an error.
+---@alias cc.ConfigurationValue boolean|number|string|table|nil

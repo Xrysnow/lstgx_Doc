@@ -10,3 +10,46 @@
 ---@field nativeDomain string?
 ---@field context string?
 --- Snapshots are recursively copied Lua tables. Capacities use bytes, frequencies use Hz, and chargeFraction is in [0,1]. Identifiers and interface addresses require explicit opt-in.
+
+---@class cc.BuildInfoSnapshot : cc.SystemInfoSnapshot
+---@field ok boolean Always true for build metadata.
+---@field engineVersion string Engine version compiled into this binary.
+---@field buildType "DEBUG"|"RELEASE"
+---@field profiler boolean Whether profiling support was compiled in.
+---@field glStateCache boolean Whether GL state caching was compiled in.
+
+--- Missing limits are omitted. Check the parent snapshot's missing table for reasons.
+---@class cc.GraphicsLimits
+---@field maxTextureSize integer? Maximum texture dimension in pixels.
+---@field maxVertexAttributes integer?
+---@field maxTextureUnits integer?
+---@field maxSamplesAllowed integer?
+
+--- Effective renderer capabilities, including platform and build restrictions.
+---@class cc.GraphicsFeatures
+---@field npot boolean
+---@field etc1 boolean
+---@field etc2 boolean
+---@field s3tc boolean
+---@field atitc boolean
+---@field astc boolean
+---@field pvrtc boolean
+---@field bgra8888 boolean
+---@field rgba4 boolean Supports sampling RGBA4 textures.
+---@field rgb5a1 boolean Supports sampling RGB5A1 textures.
+---@field discardFramebuffer boolean
+---@field shareableVAO boolean
+---@field mapBuffer boolean
+---@field depth24 boolean
+---@field packedDepthStencil boolean
+
+---@class cc.GraphicsInfoSnapshot : cc.SystemInfoSnapshot
+---@field ok boolean False when the device is unavailable or lost.
+---@field api integer? Actual backend. 1 GLES 2, 2 GLES 3, 3 Metal, 4 Vulkan.
+---@field multithreaded boolean? Whether the device agent is running a separate thread.
+---@field vendor string?
+---@field renderer string?
+---@field deviceName string?
+---@field extensions string? Extension string if available.
+---@field limits cc.GraphicsLimits?
+---@field features cc.GraphicsFeatures?
