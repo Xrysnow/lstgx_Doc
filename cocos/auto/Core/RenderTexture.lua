@@ -261,7 +261,7 @@ end
 function RenderTexture:saveToFileAsNonPMA(filename)
 end
 
---- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Queue a Vulkan, Metal or GLES 3 copy after endToLua() and before the next draw to this target.
 --- Save the stored RGB values unchanged, including premultiplied colors.
 --- Requires a copyable, single-sample RGBA8 attachment with one layer and one mip level.
 --- Accepted callbacks run in request order on a later main-thread update. Pausing delays them.
@@ -273,7 +273,7 @@ end
 function RenderTexture:saveToFileAsync(filename, isRGBA, callback)
 end
 
---- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Queue a Vulkan, Metal or GLES 3 copy after endToLua() and before the next draw to this target.
 --- Save the stored RGB values unchanged, including premultiplied colors.
 --- This overload has no completion notification. Use the three-argument form to observe failures.
 ---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
@@ -282,7 +282,7 @@ end
 function RenderTexture:saveToFileAsync(filename, isRGBA)
 end
 
---- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Queue a Vulkan, Metal or GLES 3 copy after endToLua() and before the next draw to this target.
 --- Save the stored RGB values unchanged, including premultiplied colors.
 --- This overload has no completion notification. Use the three-argument form to observe failures.
 ---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
@@ -290,7 +290,7 @@ end
 function RenderTexture:saveToFileAsync(filename)
 end
 
---- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Queue a Vulkan, Metal or GLES 3 copy after endToLua() and before the next draw to this target.
 --- Convert premultiplied RGB to straight RGB on the worker if the texture is marked premultiplied.
 --- Requires a copyable, single-sample RGBA8 attachment with one layer and one mip level.
 --- Accepted callbacks run in request order on a later main-thread update. Pausing delays them.
@@ -302,7 +302,7 @@ end
 function RenderTexture:saveToFileAsNonPMAAsync(filename, isRGBA, callback)
 end
 
---- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Queue a Vulkan, Metal or GLES 3 copy after endToLua() and before the next draw to this target.
 --- Convert premultiplied RGB to straight RGB on the worker if the texture is marked premultiplied.
 --- This overload has no completion notification. Use the three-argument form to observe failures.
 ---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
@@ -311,7 +311,7 @@ end
 function RenderTexture:saveToFileAsNonPMAAsync(filename, isRGBA)
 end
 
---- Queue a Vulkan copy after endToLua() and before the next draw to this target.
+--- Queue a Vulkan, Metal or GLES 3 copy after endToLua() and before the next draw to this target.
 --- Convert premultiplied RGB to straight RGB on the worker if the texture is marked premultiplied.
 --- This overload has no completion notification. Use the three-argument form to observe failures.
 ---@param filename string @(std::string_view) A .png or .jpg name relative to the writable directory. Create subdirectories first.
