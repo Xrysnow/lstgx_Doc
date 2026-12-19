@@ -45,7 +45,7 @@
 
 ---@class cc.GraphicsInfoSnapshot : cc.SystemInfoSnapshot
 ---@field ok boolean False when the device is unavailable or lost.
----@field api integer? Actual backend. 1 GLES 2, 2 GLES 3, 3 Metal, 4 Vulkan.
+---@field api integer? Actual backend identifier. 2 GLES 3, 3 Metal, 4 Vulkan.
 ---@field multithreaded boolean? Whether the device agent is running a separate thread.
 ---@field vendor string?
 ---@field renderer string?

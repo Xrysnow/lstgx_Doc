@@ -5,7 +5,7 @@
 --- Case-sensitive UTF-8 name. Application keys need no registration or prefix.
 --- Numeric keys are converted to strings. Dots do not create nested objects.
 ---@alias cc.ConfigurationKey
----| "cocos.gfx.desired_api" # Device creation. 1 GLES 2, 2 GLES 3, 3 Metal, 4 Vulkan. Platform restrictions apply.
+---| "cocos.gfx.desired_api" # Internal device selection. Lowercase name "gles3", "metal", or "vulkan", subject to platform restrictions.
 ---| "cocos.gfx.multithreaded" # Boolean, default true. Read when setting up the device agent.
 ---| "cocos.window.fullscreen_exclusive" # Initial desktop fullscreen only. True requests exclusive, false borderless, nil follows the window creation path.
 ---| "cocos.gamepad.windows.wgi" # Boolean, default false. Read on first Windows gamepad service maintenance.
