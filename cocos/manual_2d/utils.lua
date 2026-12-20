@@ -2,9 +2,9 @@
 local M = {}
 cc.utils = M
 
---- Capture the entire screen.
---- To ensure the snapshot is applied after everything is updated and rendered in the current frame,
---- we need to wrap the operation with a custom command which is then inserted into the tail of the render queue.
+--- Save the visible viewport of this frame. Request at most one screen capture per draw.
+--- A later main-thread update reports the write result and the resolved path.
+--- A skipped draw or duplicate file request reports failure. Director reset cancels pending notifications.
 ---@param afterCaptured fun(succeed:boolean,filename:string) @Required owned callback; nil is rejected.
 ---@param filename string
 function M:captureScreen(afterCaptured, filename)
@@ -26,7 +26,9 @@ end
 function M:findChild(node, name)
 end
 
---- Capture a node using an owned callback; the native delivery controls the Image lifetime.
+--- Draw the node at the next draw event, then deliver the completed, scaled image
+--- on the main thread. The engine retains the node until delivery. Request at most
+--- once per node per draw. A failed capture returns nil. Director reset cancels delivery.
 ---@param node cc.Node
 ---@param callback fun(image:cc.Image|nil) @Required; nil is rejected.
 ---@param scale? number
