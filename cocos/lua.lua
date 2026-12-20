@@ -73,7 +73,7 @@ local T2F_Quad = { bl = t2f, br = t2f, tl = t2f, tr = t2f }
 ---@class cc.AnimationFrameData
 local AnimationFrameData = { texCoords = T2F_Quad, delay = 0, size = size }
 
----@class cc.PhysicsMaterial
+---@class cc.physics2d.PhysicsMaterial
 local PhysicsMaterial = { density = 0, restitution = 0, friction = 0 }
 
 ---@class cc.BlendFunc

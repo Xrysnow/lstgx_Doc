@@ -18,75 +18,60 @@ cc.Scene = Scene
 function Scene:getDefaultCamera()
 end
 
---- Available when: CC_USE_NAVMESH.
---- get navigation mesh
----@return cc.NavMesh @(cc::NavMesh*)
+--- Available when CC_USE_NAVMESH is enabled.
+---@return cc.NavMesh
 function Scene:getNavMesh()
 end
 
---- Available when: CC_USE_3D_PHYSICS && CC_ENABLE_BULLET_INTEGRATION.
---- Get the 3d physics world of the scene.
----@return cc.Physics3DWorld @(cc::Physics3DWorld*) The 3d physics world of the scene.
+--- Request 3D physics for this scene. Available when CC_USE_PHYSICS is enabled.
+---@return boolean
+function Scene:enablePhysics3D()
+end
+
+--- Get the active 3D physics world. An inactive scene returns nil.
+---@return cc.physics.World?
 function Scene:getPhysics3DWorld()
 end
 
---- Available when: CC_USE_PHYSICS.
---- Get the physics world of the scene.
----@return cc.PhysicsWorld @(cc::PhysicsWorld*) The physics world of the scene.
+--- Available when CC_USE_PHYSICS_2D is enabled.
+---@return cc.physics2d.PhysicsWorld
 function Scene:getPhysicsWorld()
 end
 
---- Available when: CC_USE_PHYSICS || (CC_USE_3D_PHYSICS && CC_ENABLE_BULLET_INTEGRATION).
----@return boolean @(bool)
+--- Available when CC_USE_PHYSICS_2D is enabled.
+---@return boolean
 function Scene:initPhysicsWorld()
 end
 
---- Available when: CC_USE_PHYSICS || (CC_USE_3D_PHYSICS && CC_ENABLE_BULLET_INTEGRATION).
----@return boolean @(bool)
+--- Available when CC_USE_PHYSICS_2D is enabled.
+---@return boolean
 function Scene:initWithPhysics()
 end
 
----@param size vec2_table @(cc::Vec2)
----@return boolean @(bool)
+---@param size vec2_table
+---@return boolean
 function Scene:initWithSize(size)
 end
 
----@param event cc.EventCustom @(cc::EventCustom*)
----@return self @(void)
+---@param event cc.EventCustom
+---@return self
 function Scene:onProjectionChanged(event)
 end
 
----@return self @(void)
+---@return self
 function Scene:setCameraOrderDirty()
 end
 
---- Available when: CC_USE_NAVMESH.
---- set navigation mesh
----@param navMesh cc.NavMesh @(cc::NavMesh*)
----@return self @(void)
+--- Available when CC_USE_NAVMESH is enabled.
+---@param navMesh cc.NavMesh
+---@return self
 function Scene:setNavMesh(navMesh)
 end
 
---- Available when: CC_USE_NAVMESH.
----
---- Set NavMesh debug draw camera.
----@param camera cc.Camera @(cc::Camera*)
----@return self @(void)
+--- Available when CC_USE_NAVMESH is enabled.
+---@param camera cc.Camera
+---@return self
 function Scene:setNavMeshDebugCamera(camera)
-end
-
---- Available when: CC_USE_3D_PHYSICS && CC_ENABLE_BULLET_INTEGRATION.
----
---- Set Physics3D debug draw camera.
----@param camera cc.Camera @(cc::Camera*)
----@return self @(void)
-function Scene:setPhysics3DDebugCamera(camera)
-end
-
---- Available when: CC_USE_PHYSICS || (CC_USE_3D_PHYSICS && CC_ENABLE_BULLET_INTEGRATION) || CC_USE_NAVMESH.
----@param deltaTime number @(float)
----@return self @(void)
-function Scene:stepPhysicsAndNavigation(deltaTime)
 end
 
 --- Creates a new Scene object.
@@ -96,7 +81,7 @@ end
 function Scene:create()
 end
 
---- Available when: CC_USE_PHYSICS || (CC_USE_3D_PHYSICS && CC_ENABLE_BULLET_INTEGRATION).
+--- Available when: CC_USE_PHYSICS_2D.
 --- Create a scene with physics.
 --- (static)
 ---@return cc.Scene @(cc::IntrusivePtr<cc::Scene>) An owned Scene object with physics.

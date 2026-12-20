@@ -489,8 +489,8 @@ end
 function Node:getParentToNodeTransform()
 end
 
---- Available when: CC_USE_PHYSICS.
----@return cc.PhysicsBody @(cc::PhysicsBody*)
+--- Available when: CC_USE_PHYSICS_2D.
+---@return cc.physics2d.PhysicsBody @(cc::physics2d::PhysicsBody*)
 function Node:getPhysicsBody()
 end
 
@@ -1092,8 +1092,8 @@ end
 function Node:setParent(parent)
 end
 
---- Available when: CC_USE_PHYSICS.
----@param physicsBody cc.PhysicsBody @(cc::PhysicsBody*)
+--- Available when: CC_USE_PHYSICS_2D.
+---@param physicsBody cc.physics2d.PhysicsBody @(cc::physics2d::PhysicsBody*)
 ---@return self @(void)
 function Node:setPhysicsBody(physicsBody)
 end
