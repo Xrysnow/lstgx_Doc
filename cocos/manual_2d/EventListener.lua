@@ -1,5 +1,14 @@
 --
 
+---@type cc.EventDispatcher
+local EventDispatcher = {}
+
+---Dispatch a key press or release synchronously. The event is valid only during dispatch.
+---@param keyCode number @cc.KeyCode
+---@param isPressed boolean
+function EventDispatcher:dispatchKeyboardEvent(keyCode, isPressed)
+end
+
 ---@type cc.EventListener
 local EventListener = {}
 
