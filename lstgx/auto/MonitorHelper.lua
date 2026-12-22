@@ -7,11 +7,11 @@ lstg.MonitorHelper = MonitorHelper
 function MonitorHelper:getContentScale()
 end
 
----@return int, 6[] @(lstg::MonitorHelper::VideoMode)
+---@return number[] @(lstg::MonitorHelper::VideoMode)
 function MonitorHelper:getCurrentVideoMode()
 end
 
----@return unsigned short>, [][] @(lstg::MonitorHelper::GammaRamp)
+---@return number[][] @(lstg::MonitorHelper::GammaRamp)
 function MonitorHelper:getGammaRamp()
 end
 
@@ -27,7 +27,7 @@ end
 function MonitorHelper:getPosition()
 end
 
----@return int, 6[][] @(std::vector<std::array<int, 6>>)
+---@return number[][] @(std::vector<std::array<int, 6>>)
 function MonitorHelper:getVideoModes()
 end
 
@@ -44,7 +44,7 @@ end
 function MonitorHelper:setGamma(gamma)
 end
 
----@param ramp unsigned short>, [][] @(lstg::MonitorHelper::GammaRamp)
+---@param ramp number[][] @(lstg::MonitorHelper::GammaRamp)
 ---@return nil @(void)
 function MonitorHelper:setGammaRamp(ramp)
 end
