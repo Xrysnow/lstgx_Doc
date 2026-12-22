@@ -98,6 +98,8 @@ function GamepadService:rumble(id, low, high, durationMs)
 end
 
 --- Apply SDL-style binding fields to this connection. Pass the current inputLayout() so stale raw indices are rejected.
+--- Prefix fields with "inherit:1," to keep unedited outputs of the default mapping at installation time.
+--- Empty fields remove the local mapping.
 ---@param id integer @(cc::input::DeviceId)
 ---@param layoutId string @(std::string_view)
 ---@param bindingFields string @(std::string_view)
@@ -121,7 +123,7 @@ end
 --- Subscribe to samples of the given sensor. Keep the lease while reading motion events.
 ---@param id integer @(cc::input::DeviceId)
 ---@param type cc.gamepad.Sensor @(cc::input::Sensor)
----@param depth integer @(unsigned int) Requested sample buffer depth, from 1 to 4096.
+---@param depth integer @(unsigned int) Samples per published frame, from 1 to 4096. The largest active depth for this device and sensor wins. Older samples are replaced by one SensorOverflow gap.
 ---@return cc.gamepad.Subscription|nil, cc.gamepad.Error? error # @(cc::input::Result<cc::input::Subscription>) On failure.
 function GamepadService:subscribeSensor(id, type, depth)
 end

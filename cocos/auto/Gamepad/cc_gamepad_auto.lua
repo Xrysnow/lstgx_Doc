@@ -13,6 +13,11 @@
 ---@field version integer?
 ---@field serial string?
 ---@field controllerType cc.gamepad.GamepadType
+---@field mapping? cc.gamepad.MappingDetails
+
+---@class cc.gamepad.MappingDetails
+---@field source? cc.gamepad.MappingSource
+---@field diagnostics cc.gamepad.Diagnostic[] Unavailable controls and layout mismatches.
 
 ---@class cc.gamepad.GamepadEvent
 ---@field device integer
@@ -108,6 +113,7 @@ function cc.Director:getGamepads() end
 ---@class cc.gamepad.InputGap
 ---@field cause cc.gamepad.GapCause
 ---@field lostCount? integer
+---@field sensor? cc.gamepad.Sensor Affected stream for SensorOverflow.
 
 ---@class cc.gamepad.OutputDone
 ---@field command integer Match this ID to the submitted command.
