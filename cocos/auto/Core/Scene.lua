@@ -19,7 +19,7 @@ function Scene:getDefaultCamera()
 end
 
 --- Available when CC_USE_NAVMESH is enabled.
----@return cc.NavMesh
+---@return cc.NavMesh|nil
 function Scene:getNavMesh()
 end
 
@@ -34,11 +34,13 @@ function Scene:getPhysics3DWorld()
 end
 
 --- Available when CC_USE_PHYSICS_2D is enabled.
----@return cc.physics2d.PhysicsWorld
+--- Borrows this scene's world. Returns nil before initialization.
+---@return cc.physics2d.PhysicsWorld|nil
 function Scene:getPhysicsWorld()
 end
 
 --- Available when CC_USE_PHYSICS_2D is enabled.
+--- Calling this again preserves the existing world and its bodies.
 ---@return boolean
 function Scene:initPhysicsWorld()
 end

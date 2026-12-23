@@ -222,7 +222,7 @@ function PhysicsBody:getVelocityLimit()
 end
 
 --- get the world body added to.
----@return cc.physics2d.PhysicsWorld @(cc::physics2d::PhysicsWorld*)
+---@return cc.physics2d.PhysicsWorld|nil @(cc::physics2d::PhysicsWorld*)
 function PhysicsBody:getWorld()
 end
 

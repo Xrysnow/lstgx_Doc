@@ -5,12 +5,16 @@
 local PhysicsWorld = {}
 cc.physics2d.PhysicsWorld = PhysicsWorld
 
+--- The world is borrowed and becomes invalid when its scene is destroyed.
+---@return cc.Scene
+function PhysicsWorld:getScene()
+end
+
 ---
 --- Adds a joint to this physics world.
 ---
---- This joint will be added to this physics world at next frame.
---- @attention If this joint is already added to another physics world, it will be removed from that world first and
---- then add to this world.
+--- The world holds both bodies from submission until removal. Constraints are installed at the next step.
+--- A joint already owned by another world must be detached from that world first.
 ---@param joint cc.physics2d.PhysicsJoint @(cc::physics2d::PhysicsJoint*) A pointer to an existing PhysicsJoint object.
 ---@return self @(void)
 function PhysicsWorld:addJoint(joint)
@@ -108,7 +112,7 @@ end
 ---
 --- Remove all joints from this physics world.
 ---
---- @attention This function is invoked in the destructor of this physics world, you do not use this api in common.
+--- Includes pending additions. The ownership rules are the same as for removeJoint.
 ---@param destroy boolean @(bool) true all joints will be destroyed after remove from this world, false otherwise.
 ---@return self @(void)
 function PhysicsWorld:removeAllJoints(destroy)
@@ -117,7 +121,7 @@ end
 ---
 --- Remove all joints from this physics world.
 ---
---- @attention This function is invoked in the destructor of this physics world, you do not use this api in common.
+--- Includes pending additions. The ownership rules are the same as for removeJoint.
 ---@return self @(void)
 function PhysicsWorld:removeAllJoints()
 end
@@ -145,8 +149,9 @@ end
 ---
 --- Remove a joint from this physics world.
 ---
---- If this world is not locked, the joint is removed immediately, otherwise at next frame.
---- If this joint is connected with a body, it will be removed from the body also.
+--- Removal of an active constraint is deferred while the world is locked. Destruction is the default.
+--- With destroy=false the joint disappears from both body lists and can be added again.
+--- A detached or never-added joint is destroyed when either body dies.
 ---@param joint cc.physics2d.PhysicsJoint @(cc::physics2d::PhysicsJoint*) A pointer to an existing PhysicsJoint object.
 ---@param destroy boolean @(bool) true this joint will be destroyed after remove from this world, false otherwise.
 ---@return self @(void)
@@ -156,8 +161,9 @@ end
 ---
 --- Remove a joint from this physics world.
 ---
---- If this world is not locked, the joint is removed immediately, otherwise at next frame.
---- If this joint is connected with a body, it will be removed from the body also.
+--- Removal of an active constraint is deferred while the world is locked. Destruction is the default.
+--- With destroy=false the joint disappears from both body lists and can be added again.
+--- A detached or never-added joint is destroyed when either body dies.
 ---@param joint cc.physics2d.PhysicsJoint @(cc::physics2d::PhysicsJoint*) A pointer to an existing PhysicsJoint object.
 ---@return self @(void)
 function PhysicsWorld:removeJoint(joint)

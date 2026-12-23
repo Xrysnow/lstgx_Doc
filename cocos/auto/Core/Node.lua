@@ -490,7 +490,7 @@ function Node:getParentToNodeTransform()
 end
 
 --- Available when: CC_USE_PHYSICS_2D.
----@return cc.physics2d.PhysicsBody @(cc::physics2d::PhysicsBody*)
+---@return cc.physics2d.PhysicsBody|nil @(cc::physics2d::PhysicsBody*)
 function Node:getPhysicsBody()
 end
 
@@ -1093,7 +1093,8 @@ function Node:setParent(parent)
 end
 
 --- Available when: CC_USE_PHYSICS_2D.
----@param physicsBody cc.physics2d.PhysicsBody @(cc::physics2d::PhysicsBody*)
+--- Pass nil to detach. A body attached to another node stays there.
+---@param physicsBody cc.physics2d.PhysicsBody|nil @(cc::physics2d::PhysicsBody*)
 ---@return self @(void)
 function Node:setPhysicsBody(physicsBody)
 end

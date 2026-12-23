@@ -1,5 +1,6 @@
 ---
---- @brief An PhysicsJoint object connects two physics bodies together.
+--- @brief A PhysicsJoint connects two distinct bodies.
+--- A joint outside the world lives until either body is destroyed. Lua references do not extend its lifetime.
 ---@class cc.physics2d.PhysicsJoint
 local PhysicsJoint = {}
 cc.physics2d.PhysicsJoint = PhysicsJoint
@@ -27,7 +28,7 @@ function PhysicsJoint:getTag()
 end
 
 --- Get the physics world.
----@return cc.physics2d.PhysicsWorld @(cc::physics2d::PhysicsWorld*)
+---@return cc.physics2d.PhysicsWorld|nil @(cc::physics2d::PhysicsWorld*)
 function PhysicsJoint:getWorld()
 end
 
@@ -41,7 +42,7 @@ end
 function PhysicsJoint:isEnabled()
 end
 
---- Remove the joint from the world.
+--- Detach without destroying the joint, equivalent to removeJoint(joint, false).
 ---@return self @(void)
 function PhysicsJoint:removeFormWorld()
 end
