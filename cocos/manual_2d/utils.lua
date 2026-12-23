@@ -19,13 +19,6 @@ end
 function M:findChildren(node, name)
 end
 
---- Find a child by name recursively
----@param node cc.Node
----@param name string
----@return cc.Node
-function M:findChild(node, name)
-end
-
 --- Draw the node at the next draw event, then deliver the completed, scaled image
 --- on the main thread. The engine retains the node until delivery. Request at most
 --- once per node per draw. A failed capture returns nil. Director reset cancels delivery.

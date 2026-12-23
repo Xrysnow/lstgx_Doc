@@ -199,6 +199,13 @@ end
 function Node:enumerateChildren(name, callback)
 end
 
+--- Find the nearest descendant with this exact, non-empty name, excluding this node.
+--- Searches breadth first, using child order to break ties. Returns a borrowed node or nil.
+---@param name string @(std::string_view)
+---@return cc.Node|nil @(cc::Node*)
+function Node:findDescendantByName(name)
+end
+
 ---
 --- Gets an action from the running action list by its tag.
 ---
@@ -761,6 +768,23 @@ function Node:pause()
 end
 
 ---
+--- Removes all children from the container with a cleanup.
+---
+--- This zero-argument form preserves the default camera on a Scene.
+---@return self @(void)
+function Node:removeAllChildren()
+end
+
+---
+--- Removes all children from the container, and do a cleanup to all running actions depending on the cleanup
+--- parameter.
+---
+---@param cleanup boolean @Pass false to keep actions and scheduled callbacks. Either boolean removes the default camera on a Scene.
+---@return self @(void)
+function Node:removeAllChildren(cleanup)
+end
+
+---
 --- Removes all components
 ---@return self @(void)
 function Node:removeAllComponents()
@@ -839,6 +863,22 @@ end
 ---@param name string @(std::string_view) A given name of component.
 ---@return boolean @(bool) True if removed success.
 function Node:removeComponent(name)
+end
+
+---
+--- Removes this node itself from its parent node with a cleanup.
+--- Does nothing if this node has no parent.
+--- To keep actions and scheduled callbacks, call removeFromParent(false).
+---@return self @(void)
+function Node:removeFromParent()
+end
+
+---
+--- Removes this node itself from its parent node.
+--- Does nothing if this node has no parent.
+---@param cleanup boolean @(bool) true if all actions and callbacks on this node should be removed, false otherwise.
+---@return self @(void)
+function Node:removeFromParent(cleanup)
 end
 
 ---

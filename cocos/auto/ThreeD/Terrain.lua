@@ -39,11 +39,23 @@
 local Terrain = {}
 cc.Terrain = Terrain
 
+---@class cc.TerrainSurface
+---@field height number
+---@field normal vec3_table @Upward unit normal in terrain-local coordinates.
+
 ---
 --- Convert a world Space position (X,Z) to terrain space position (X,Z)
 ---@param worldSpace vec2_table @(cc::Vec2)
 ---@return vec2_table @(cc::Vec2)
 function Terrain:convertToTerrainSpace(worldSpace)
+end
+
+--- Bilinear height at terrain-local (x, z), including the last row and column.
+--- Returns nil for non-finite coordinates or outside the height field.
+---@param x number @(float)
+---@param z number @(float)
+---@return number|nil @(std::optional<float>)
+function Terrain:getHeight(x, z)
 end
 
 ---
@@ -118,6 +130,14 @@ end
 ---@param heightMap string @(std::string_view)
 ---@return self @(void)
 function Terrain:resetHeightMap(heightMap)
+end
+
+--- Sample the same local height field and its upward unit normal.
+--- Returns nil for non-finite coordinates or outside the height field.
+---@param x number @(float)
+---@param z number @(float)
+---@return cc.TerrainSurface|nil @(std::optional<cc::TerrainSurface>)
+function Terrain:sampleSurface(x, z)
 end
 
 --- set the alpha map
