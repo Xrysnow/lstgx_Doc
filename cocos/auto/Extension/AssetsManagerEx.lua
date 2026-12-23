@@ -1,5 +1,6 @@
 ---
 --- @brief   This class is used to auto update resources, such as pictures or scripts.
+--- Keep the manager alive through the terminal event. Destruction cancels pending ZIP extraction and suppresses its events.
 ---@class cc.AssetsManagerEx:cc.Ref
 local AssetsManagerEx = {}
 cc.AssetsManagerEx = AssetsManagerEx

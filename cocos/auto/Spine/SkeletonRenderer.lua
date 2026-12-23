@@ -35,6 +35,7 @@ end
 function SkeletonRenderer:isTwoColorTint()
 end
 
+--- An empty attachment clears the slot and returns false. Unknown names return false without changing the slot.
 ---@param slotName string @(std::string)
 ---@param attachmentName string @(std::string)
 ---@return boolean @(bool)
@@ -103,13 +104,13 @@ end
 ---@param skeletonDataFile string @(std::string)
 ---@param atlasFile string @(std::string)
 ---@param scale number @(float)
----@return sp.SkeletonRenderer @(cc::IntrusivePtr<spine::SkeletonRenderer>)
+---@return sp.SkeletonRenderer|nil @(cc::IntrusivePtr<spine::SkeletonRenderer>)
 function SkeletonRenderer:createWithFile(skeletonDataFile, atlasFile, scale)
 end
 
 --- (static)
 ---@param skeletonDataFile string @(std::string)
 ---@param atlasFile string @(std::string)
----@return sp.SkeletonRenderer @(cc::IntrusivePtr<spine::SkeletonRenderer>)
+---@return sp.SkeletonRenderer|nil @(cc::IntrusivePtr<spine::SkeletonRenderer>)
 function SkeletonRenderer:createWithFile(skeletonDataFile, atlasFile)
 end

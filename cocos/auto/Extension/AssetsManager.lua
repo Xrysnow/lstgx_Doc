@@ -1,4 +1,5 @@
 
+--- Keep the manager alive during download. Once extraction starts, the task retains it through completion.
 ---@class cc.AssetsManager:cc.Node
 local AssetsManager = {}
 cc.AssetsManager = AssetsManager

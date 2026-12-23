@@ -4,6 +4,14 @@
 local SkeletonAnimation = {}
 sp.SkeletonAnimation = SkeletonAnimation
 
+--- Selects JSON or binary by extension. Returns nil on load failure.
+---@param skeletonFile string
+---@param atlasFile string
+---@param scale? number
+---@return sp.SkeletonAnimation|nil
+function SkeletonAnimation:create(skeletonFile, atlasFile, scale)
+end
+
 ---@param trackIndex number @(int)
 ---@return self @(void)
 function SkeletonAnimation:clearTrack(trackIndex)
@@ -48,14 +56,14 @@ end
 ---@param skeletonBinaryFile string @(std::string)
 ---@param atlasFile string @(std::string)
 ---@param scale number @(float)
----@return sp.SkeletonAnimation @(cc::IntrusivePtr<spine::SkeletonAnimation>)
+---@return sp.SkeletonAnimation|nil @(cc::IntrusivePtr<spine::SkeletonAnimation>)
 function SkeletonAnimation:createWithBinaryFile(skeletonBinaryFile, atlasFile, scale)
 end
 
 --- (static)
 ---@param skeletonBinaryFile string @(std::string)
 ---@param atlasFile string @(std::string)
----@return sp.SkeletonAnimation @(cc::IntrusivePtr<spine::SkeletonAnimation>)
+---@return sp.SkeletonAnimation|nil @(cc::IntrusivePtr<spine::SkeletonAnimation>)
 function SkeletonAnimation:createWithBinaryFile(skeletonBinaryFile, atlasFile)
 end
 
@@ -63,13 +71,13 @@ end
 ---@param skeletonJsonFile string @(std::string)
 ---@param atlasFile string @(std::string)
 ---@param scale number @(float)
----@return sp.SkeletonAnimation @(cc::IntrusivePtr<spine::SkeletonAnimation>)
+---@return sp.SkeletonAnimation|nil @(cc::IntrusivePtr<spine::SkeletonAnimation>)
 function SkeletonAnimation:createWithJsonFile(skeletonJsonFile, atlasFile, scale)
 end
 
 --- (static)
 ---@param skeletonJsonFile string @(std::string)
 ---@param atlasFile string @(std::string)
----@return sp.SkeletonAnimation @(cc::IntrusivePtr<spine::SkeletonAnimation>)
+---@return sp.SkeletonAnimation|nil @(cc::IntrusivePtr<spine::SkeletonAnimation>)
 function SkeletonAnimation:createWithJsonFile(skeletonJsonFile, atlasFile)
 end

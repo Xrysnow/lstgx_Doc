@@ -15,8 +15,45 @@ end
 function Widget:addClickEventListener(f)
 end
 
+---@class (partial) ccui.RichText
+local RichText = {}
+
+---Copies styles, elements and the URL callback. A custom node must be a clonable widget.
+---@return ccui.RichText|nil @nil when a custom node cannot be copied independently.
+function RichText:clone()
+end
+
+---@class (partial) ccui.RadioButtonGroup
+local RadioButtonGroup = {}
+
+---Copies selection and membership. The new group owns independent radio buttons.
+---@return ccui.RadioButtonGroup
+function RadioButtonGroup:clone()
+end
+
+---@class (partial) ccui.TabHeader
+local TabHeader = {}
+
+---The new header is detached from the source tab control.
+---@return ccui.TabHeader
+function TabHeader:clone()
+end
+
+---@class (partial) ccui.TabControl
+local TabControl = {}
+
+---Copies headers, pages, selected index and listener without sending a change notification.
+---@return ccui.TabControl
+function TabControl:clone()
+end
+
 ---@class (partial) ccui.EditBox
 local EditBox = {}
+
+---Copies text and settings into a new input control. The editing callback stays on the source.
+---@return ccui.EditBox
+function EditBox:clone()
+end
 
 ---Clear the edit callback registered with registerScriptEditBoxHandler.
 ---@return self
