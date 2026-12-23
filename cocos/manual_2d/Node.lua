@@ -3,16 +3,18 @@
 ---@type cc.Node
 local Node = {}
 
+--- Legacy string form of setLifecycleCallback.
+---@param f fun(name:'enter'|'exit'|'enterTransitionFinish'|'exitTransitionStart'|'cleanup')
 function Node:registerScriptHandler(f)
 end
 
 function Node:unregisterScriptHandler()
 end
 
+--- Legacy form of scheduleUpdate(f, priority) with no return values.
+---@param f fun(dt:number)
+---@param priority integer
 function Node:scheduleUpdateWithPriorityLua(f, priority)
-end
-
-function Node:unscheduleUpdate()
 end
 
 ---@param size vec2_table @Input accepts x/y or width/height; output uses x/y.

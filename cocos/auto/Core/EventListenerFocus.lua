@@ -3,6 +3,11 @@
 local EventListenerFocus = {}
 cc.EventListenerFocus = EventListenerFocus
 
+---@param callback (fun(lost:ccui.Widget|nil, gained:ccui.Widget|nil))|nil
+---@return self @(void)
+function EventListenerFocus:setFocusChangedCallback(callback)
+end
+
 --- Overrides
 ---@return cc.EventListener @(cc::IntrusivePtr<cc::EventListener>)
 function EventListenerFocus:clone()

@@ -5,6 +5,12 @@
 local MenuItem = {}
 cc.MenuItem = MenuItem
 
+--- Notify an observer after the item's primary callback. An empty callback removes the observer.
+---@param callback (fun(item:cc.MenuItem))|nil
+---@return self @(void)
+function MenuItem:setActivationCallback(callback)
+end
+
 --- Activate the item.
 ---@return self @(void)
 function MenuItem:activate()

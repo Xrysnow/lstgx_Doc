@@ -3,7 +3,15 @@
 local EventListenerAcceleration = {}
 cc.EventListenerAcceleration = EventListenerAcceleration
 
----@param callback function @(std::function<void(cc::Acceleration*, cc::Event*)>)
----@return boolean @(bool)
-function EventListenerAcceleration:init(callback)
+--- Create an acceleration event listener.
+---
+--- (static)
+---@param callback fun(event:cc.EventAcceleration) The acceleration callback method. Required callback; nil is rejected.
+---@return cc.EventListenerAcceleration @(cc::IntrusivePtr<cc::EventListenerAcceleration>) An owned EventListenerAcceleration object.
+function EventListenerAcceleration:createWithCallback(callback)
+end
+
+---@param callback (fun(event:cc.EventAcceleration))|nil
+---@return self @(void)
+function EventListenerAcceleration:setAccelerationCallback(callback)
 end

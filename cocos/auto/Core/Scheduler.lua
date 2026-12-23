@@ -13,6 +13,54 @@
 local Scheduler = {}
 cc.Scheduler = Scheduler
 
+--- Run a callback after all target updates and timers. Zero interval means once per frame.
+--- Returns a nonzero ID for this scheduler, or zero for an empty callback or invalid interval.
+---@param callback fun(dt:number)
+---@param interval number @(float)
+---@param paused boolean @(bool)
+---@return number @(uint32_t)
+function Scheduler:scheduleCallback(callback, interval, paused)
+end
+
+--- Run a callback after all target updates and timers. Zero interval means once per frame.
+--- Returns a nonzero ID for this scheduler, or zero for an empty callback or invalid interval.
+---@param callback fun(dt:number)
+---@param interval number @(float)
+---@return number @(uint32_t)
+function Scheduler:scheduleCallback(callback, interval)
+end
+
+--- Run once after a delay in seconds, in the same phase as scheduleCallback.
+---@param callback fun(dt:number)
+---@param delay number @(float)
+---@return number @(uint32_t)
+function Scheduler:scheduleOnce(callback, delay)
+end
+
+--- Run once after a delay in seconds, in the same phase as scheduleCallback.
+---@param callback fun(dt:number)
+---@return number @(uint32_t)
+function Scheduler:scheduleOnce(callback)
+end
+
+--- Cancel a callback, including from inside the callback itself. Returns false for an inactive ID.
+---@param id number @(uint32_t)
+---@return boolean @(bool)
+function Scheduler:cancelCallback(id)
+end
+
+--- Pause a callback without discarding elapsed time. Returns false for an inactive ID.
+---@param id number @(uint32_t)
+---@return boolean @(bool)
+function Scheduler:pauseCallback(id)
+end
+
+--- Resume a callback. Returns false for an inactive ID.
+---@param id number @(uint32_t)
+---@return boolean @(bool)
+function Scheduler:resumeCallback(id)
+end
+
 ---
 --- Gets the time scale of schedule callbacks.
 --- @see Scheduler::setTimeScale()

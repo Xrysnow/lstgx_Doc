@@ -3,6 +3,26 @@
 local EventListenerTouchOneByOne = {}
 cc.EventListenerTouchOneByOne = EventListenerTouchOneByOne
 
+---@param callback (fun(touch:cc.Touch, event:cc.EventTouch):boolean)|nil
+---@return self @(void)
+function EventListenerTouchOneByOne:setTouchBeganCallback(callback)
+end
+
+---@param callback (fun(touch:cc.Touch, event:cc.EventTouch))|nil
+---@return self @(void)
+function EventListenerTouchOneByOne:setTouchMovedCallback(callback)
+end
+
+---@param callback (fun(touch:cc.Touch, event:cc.EventTouch))|nil
+---@return self @(void)
+function EventListenerTouchOneByOne:setTouchEndedCallback(callback)
+end
+
+---@param callback (fun(touch:cc.Touch, event:cc.EventTouch))|nil
+---@return self @(void)
+function EventListenerTouchOneByOne:setTouchCancelledCallback(callback)
+end
+
 ---@return boolean @(bool)
 function EventListenerTouchOneByOne:init()
 end

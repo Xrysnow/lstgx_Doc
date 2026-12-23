@@ -76,9 +76,9 @@ end
 ---@type cc.EventListenerFocus
 local EventListenerFocus = {}
 
---- Replace the owned onFocusChanged callback; nil clears it safely after registration.
+--- Lua alias of setFocusChangedCallback. Pass nil to clear the observer.
 --- clone copies the callback. Removing a listener from its dispatcher does not clear its slot.
----@param f (fun(widgetLostFocus:ccui.Widget,widgetGetFocus:ccui.Widget))|nil
+---@param f (fun(widgetLostFocus:ccui.Widget|nil,widgetGetFocus:ccui.Widget|nil))|nil
 ---@return cc.EventListenerFocus @The original Lua receiver, including a .c_instance wrapper.
 function EventListenerFocus:registerScriptHandler(f)
 end

@@ -27,6 +27,53 @@
 local Node = {}
 cc.Node = Node
 
+---  @name Event Callbacks
+---@class cc.Node.LifecycleEvent
+local LifecycleEvent = {
+	Enter = 0,
+	Exit = 1,
+	EnterTransitionFinish = 2,
+	ExitTransitionStart = 3,
+	Cleanup = 4,
+}
+Node.LifecycleEvent = LifecycleEvent
+
+--- Observe lifecycle transitions independently of the individual enter and exit hooks.
+--- Enter and exit notifications follow the running-state change. Cleanup precedes timer removal.
+--- An empty callback clears the observer.
+---@param callback (fun(event:cc.Node.LifecycleEvent))|nil
+---@return self @(void)
+function Node:setLifecycleCallback(callback)
+end
+
+--- Schedule a callback before the component update in Node::update.
+--- Replaces the previous callback and priority. Use unscheduleUpdate() to stop updates.
+---@param callback fun(dt:number)
+---@param priority number @(int)
+---@return self @(void)
+function Node:scheduleUpdate(callback, priority)
+end
+
+--- Schedule a callback before the component update in Node::update.
+--- Replaces the previous callback and priority. Use unscheduleUpdate() to stop updates.
+---@param callback fun(dt:number)
+---@return self @(void)
+function Node:scheduleUpdate(callback)
+end
+
+---
+--- Schedules the "update" method.
+---
+--- It will use the order number 0. This method will be called every frame.
+--- Scheduled methods with a lower order value will be called before the ones that have a higher order value.
+--- Only one "update" method could be scheduled per node.
+---@return self @(void)
+function Node:scheduleUpdate()
+end
+
+function Node:unscheduleUpdate()
+end
+
 ---@param z std.int32_t @(std::int32_t)
 ---@return self @(void)
 function Node:_setLocalZOrder(z)
