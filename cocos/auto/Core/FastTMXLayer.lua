@@ -28,6 +28,24 @@
 local FastTMXLayer = {}
 cc.FastTMXLayer = FastTMXLayer
 
+---@class cc.TileInfo
+---@field gid integer @Tile ID without flip bits.
+---@field flags integer @Unsigned TMX flip bits.
+
+--- Returns the tile ID without flip flags, or zero for an empty cell.
+---@param tileCoordinate vec2_table @(cc::Vec2)
+---@param placeholder? integer @Supply a number to request signed flags. Prefer getTileInfoAt.
+---@return integer gid
+---@return integer flags @Zero when the placeholder is omitted.
+function FastTMXLayer:getTileGIDAt(tileCoordinate, placeholder)
+end
+
+--- Returns the tile ID and the original unsigned flip bits.
+---@param tileCoordinate vec2_table @(cc::Vec2)
+---@return cc.TileInfo @(cc::TileInfo)
+function FastTMXLayer:getTileInfoAt(tileCoordinate)
+end
+
 --- Get the tile layer name.
 ---
 ---@return string @(std::string_view) The tile layer name.

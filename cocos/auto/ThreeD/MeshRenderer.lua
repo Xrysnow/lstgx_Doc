@@ -4,6 +4,10 @@
 local MeshRenderer = {}
 cc.MeshRenderer = MeshRenderer
 
+---@return cc.AABB @Independent snapshot that remains valid after the renderer is destroyed.
+function MeshRenderer:getAABB()
+end
+
 --- generate default material.
 ---@param useLight boolean @(bool)
 ---@return self @(void)

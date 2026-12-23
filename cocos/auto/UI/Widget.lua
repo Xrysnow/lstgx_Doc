@@ -6,6 +6,27 @@
 local Widget = {}
 ccui.Widget = Widget
 
+---@class cc.HitTestResult
+---@field hit boolean
+---@field localPoint? vec3_table @Local plane intersection, even outside the rectangle. Absent when no intersection exists.
+
+---
+--- Checks a point is in widget's content space.
+--- This function is used for determining touch area of widget.
+---
+---@param pt vec2_table @(cc::Vec2) The point in `Vec2`.
+---@param camera cc.Camera @(const cc::Camera*) The camera look at widget, used to convert GL screen point to near/far plane.
+---@return boolean @(bool) true if the point is in widget's content space, false otherwise.
+---@param out? vec3_table @Legacy output table. Missing intersections and legacy Slider/TextField results write zeros.
+function Widget:hitTest(pt, camera, out)
+end
+
+---@param pt vec2_table @(cc::Vec2)
+---@param camera cc.Camera @(const cc::Camera*)
+---@return cc.HitTestResult @(cc::HitTestResult)
+function Widget:hitTestDetailed(pt, camera)
+end
+
 ---
 --- Set a click event handler to the widget.
 ---@param callback function @(cc::ui::Widget::ccWidgetClickCallback) The callback in `ccWidgetClickCallback`.

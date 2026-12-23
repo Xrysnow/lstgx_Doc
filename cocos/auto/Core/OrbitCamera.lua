@@ -6,6 +6,27 @@
 local OrbitCamera = {}
 cc.OrbitCamera = OrbitCamera
 
+---@class cc.SphericalCoordinates
+---@field radius number @Distance from the center in world units.
+---@field zenith number @Radians from the positive Z axis.
+---@field azimuth number @Radians in the XY plane.
+
+--- Legacy orbit units and two angles in radians. All three arguments are placeholders.
+---@deprecated Use getSphericalCoordinates for the geometric radius.
+---@param r number
+---@param zenith number
+---@param azimuth number
+---@return number radiusInEpsilonUnits
+---@return number zenith
+---@return number azimuth
+function OrbitCamera:sphericalRadius(r, zenith, azimuth)
+end
+
+--- Returns the geometric radius and angles in radians.
+---@return cc.SphericalCoordinates @(cc::SphericalCoordinates)
+function OrbitCamera:getSphericalCoordinates()
+end
+
 --- Initializes a OrbitCamera action with radius, delta-radius,  z, deltaZ, x, deltaX.
 ---@param t number @(float)
 ---@param radius number @(float)

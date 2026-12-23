@@ -4,6 +4,39 @@
 local Camera = {}
 cc.Camera = Camera
 
+--- Unproject a top-left screen point. The legacy result argument is left unchanged.
+---@param viewport vec2_table @(cc::Size)
+---@param src vec3_table @(cc::Vec3)
+---@return vec3_table @(cc::Vec3)
+---@overload fun(self:cc.Camera, viewport:vec2_table, src:vec3_table, result:vec3_table):vec3_table
+function Camera:unproject(viewport, src)
+end
+
+---
+--- Convert the specified point of screen-space coordinate into the 3D world-space coordinate.
+---
+--- Origin point at left top corner in screen-space.
+---@param src vec3_table @(cc::Vec3) The screen-space position.
+---@return vec3_table @(cc::Vec3) The 3D world-space position.
+function Camera:unproject(src)
+end
+
+--- Unproject a bottom-left screen point using an explicit viewport.
+---@param viewport vec2_table @(cc::Size)
+---@param src vec3_table @(cc::Vec3)
+---@return vec3_table @(cc::Vec3)
+function Camera:unprojectFromBottomLeft(viewport, src)
+end
+
+---
+--- Convert the specified point of bottom-left screen-space coordinate into the 3D world-space coordinate.
+---
+--- Origin point at left bottom corner in bottom-left screen-space.
+---@param src vec3_table @(cc::Vec3) The bottom-left screen-space position.
+---@return vec3_table @(cc::Vec3) The 3D world-space position.
+function Camera:unprojectFromBottomLeft(src)
+end
+
 ---
 --- Apply the FBO, RenderTargets and viewport.
 ---@return self @(void)
