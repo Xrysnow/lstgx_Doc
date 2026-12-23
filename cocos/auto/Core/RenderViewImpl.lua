@@ -3,24 +3,43 @@
 local RenderViewImpl = {}
 cc.RenderViewImpl = RenderViewImpl
 
---- The resizable argument is available on Windows, macOS and Linux.
----@param name string
----@param resizable? boolean
----@return cc.RenderViewImpl|nil
-function RenderViewImpl:create(name, resizable)
-end
-
---- The four-argument overload is unavailable on iOS.
----@param name string
----@param rect rect_table
----@param zoom? number
----@param resizable? boolean
----@return cc.RenderViewImpl|nil
-function RenderViewImpl:createWithRect(name, rect, zoom, resizable)
-end
-
+--- Available when: defined(CC_PLATFORM_PC).
+--- Opens the primary monitor at its current video mode. Returns null if unavailable.
 --- (static)
----@param viewName string @(std::string_view)
----@return cc.RenderViewImpl @(cc::IntrusivePtr<cc::RenderViewImpl>)
-function RenderViewImpl:createWithFullScreen(viewName)
+---@param title string @(std::string_view)
+---@return cc.RenderViewImpl|nil
+function RenderViewImpl:createFullscreen(title)
+end
+
+--- Available when: defined(CC_PLATFORM_PC).
+--- Creates a desktop window. The initial window dimensions are size multiplied by zoom.
+--- Returns null if the dimensions are invalid or window creation fails.
+--- (static)
+---@param title string @(std::string_view)
+---@param size size_table @(cc::Size)
+---@param resizable boolean @(bool)
+---@param zoom number @(float)
+---@return cc.RenderViewImpl|nil
+function RenderViewImpl:createWindowed(title, size, resizable, zoom)
+end
+
+--- Available when: defined(CC_PLATFORM_PC).
+--- Creates a desktop window. The initial window dimensions are size multiplied by zoom.
+--- Returns null if the dimensions are invalid or window creation fails.
+--- (static)
+---@param title string @(std::string_view)
+---@param size size_table @(cc::Size)
+---@param resizable boolean @(bool)
+---@return cc.RenderViewImpl|nil
+function RenderViewImpl:createWindowed(title, size, resizable)
+end
+
+--- Available when: defined(CC_PLATFORM_PC).
+--- Creates a desktop window. The initial window dimensions are size multiplied by zoom.
+--- Returns null if the dimensions are invalid or window creation fails.
+--- (static)
+---@param title string @(std::string_view)
+---@param size size_table @(cc::Size)
+---@return cc.RenderViewImpl|nil
+function RenderViewImpl:createWindowed(title, size)
 end
