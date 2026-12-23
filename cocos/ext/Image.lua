@@ -28,11 +28,11 @@ end
 
 --------------------------------
 
---- warning: only support RGBA8888 
----@param b lstg.Buffer
----@param width number
----@param height number
----@param bitsPerComponent number
+--- Copy tightly packed RGBA8888 pixels. Fails for invalid dimensions or short buffers.
+---@param b lstg.Buffer @At least width * height * 4 bytes.
+---@param width integer
+---@param height integer
+---@param bitsPerComponent integer @Use 8.
 ---@param preMulti? boolean
 ---@return boolean
 function Image:initWithRawData(b, width, height, bitsPerComponent, preMulti)
