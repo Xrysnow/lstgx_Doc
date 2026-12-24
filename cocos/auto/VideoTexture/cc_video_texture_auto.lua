@@ -2,15 +2,62 @@
 --- Tag: cc_video_texture
 ------------------------------
 
---- Video uses shared lua_conversion calls; only AVRational fields are declared locally.
---- All Video Size results are independent {x,y} tables.
---- Rational results are independent {num,den} tables; {0,0} denotes missing data.
+--- Video Size results are independent {x,y} tables.
+--- Rational results are independent {num,den} tables. Missing data yields {0,0}.
 --- Void methods return the original Lua self, including .c_instance wrapper tables.
---- Scalar checks follow CC_LUA_BINDING_CHECKS; errors use shared diagnostics.
---- End callbacks accept function() or nil to clear; replacement, cancellation
---- and destruction release references; callback errors are protected.
---- Player is an autoreleased cc.Sprite; getDecoder returns its existing Decoder.
+--- End callbacks accept a function or nil to clear the callback.
+--- Synchronous players provide a decoder and an immediate frame.
+--- Call getAsyncSnapshot() on asynchronous players to track readiness and errors.
 ---@class video.Rational
 ---@field num number
 ---@field den number
+
+--- Unknown keys and invalid types are rejected in all builds.
+---@class video.PlaybackOptions
+---@field mode? video.PlayMode Defaults to REALTIME.
+---@field audioEnabled? boolean Defaults to false. Audio requires REALTIME.
+---@field decodePolicy? video.DecodePolicy Defaults to AUTO. Choose SOFTWARE for screenshots, reusable RGBA textures or custom materials.
+
+--- A snapshot is independent of later updates. Frame and seconds refer to the last presented frame.
+---@class video.AsyncVideoSnapshot
+---@field state 'opening'|'ready'|'seeking'|'buffering'|'ended'|'failed'|'closing'|'closed'
+---@field error 'none'|'open'|'frame_budget'|'decode'|'seek'|'present'|'audio_decode'|'audio_output'|'timestamp'|'buffer_budget'
+---@field audioState 'disabled'|'no_track'|'preparing'|'active'|'ended'|'failed'
+---@field clock 'scheduler'|'audio_calibrated'|'audio_uncalibrated'|'monotonic'
+---@field generation number
+---@field frame number
+---@field seconds number
+---@field duration number
+---@field width number
+---@field height number
+---@field audioTracks number
+---@field bufferedFrames number
+---@field allocatedFrameBytes number
+---@field skippedFrames number
+---@field mediaSeconds number
+---@field seekTargetSeconds number|nil
+---@field seekActualSeconds number|nil
+---@field selectedAudioStream number
+---@field clockValid boolean
+---@field latencyValid boolean
+---@field audioSuspended boolean
+---@field outputLatencySeconds number|nil
+---@field bufferedAudioSeconds number
+---@field audioUnderruns number
+---@field deviceGeneration number
+---@field bufferedPacketBytes number
+---@field bufferedPackets number
+---@field timestampEstimated boolean
+---@field timestampGapFrames number
+---@field timestampOverlapFrames number
+---@field videoEndSeconds number
+---@field videoEnded boolean
+---@field audioEnded boolean
+---@field errorStage string
+---@field backendError number
+---@field errorMessage string
+---@field hardwareVideo boolean Whether the decoder currently uses hardware video output.
+---@field softwareFallback boolean True after mid-session software recovery.
+---@field recoveryPacketBytes number
+---@field directUploadFrames number RGBA frames queued from mapped Vulkan upload buffers.
 
