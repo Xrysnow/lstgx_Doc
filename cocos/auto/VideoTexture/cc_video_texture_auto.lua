@@ -17,6 +17,8 @@
 ---@field mode? video.PlayMode Defaults to REALTIME.
 ---@field audioEnabled? boolean Defaults to false. Audio requires REALTIME.
 ---@field decodePolicy? video.DecodePolicy Defaults to AUTO. Choose SOFTWARE for screenshots, reusable RGBA textures or custom materials.
+---@field hardwareQueueDepth? integer Creation only. Omit or use 0 for automatic sizing. Values 2 through 18 set exact Android direct-output slots including the current picture. The caller assumes memory cost regardless of resolution.
+---@field softwareQueueDepth? integer Creation only. Omit or use 0 for up to 3 RGBA slots within 64 MiB. Values 2 through 18 set exact slots including the current picture and bypass this budget even on fallback. The caller assumes memory cost.
 
 --- A snapshot is independent of later updates. Frame and seconds refer to the last presented frame.
 ---@class video.AsyncVideoSnapshot
@@ -31,7 +33,9 @@
 ---@field width number
 ---@field height number
 ---@field audioTracks number
----@field bufferedFrames number
+---@field bufferedFrames number Pictures currently ready for presentation.
+---@field hardwareQueueCapacity integer Effective Android direct-output slots including the current picture. Zero without an active hardware queue.
+---@field softwareQueueCapacity integer Effective RGBA slots including the current picture. Zero without an active software queue.
 ---@field allocatedFrameBytes number
 ---@field skippedFrames number
 ---@field mediaSeconds number
